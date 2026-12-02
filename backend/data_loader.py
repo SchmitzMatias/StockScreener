@@ -9,6 +9,7 @@ import os
 import json
 from dotenv import load_dotenv
 from supabase import create_client, Client
+from turtle_engine import EXIT_WINDOW
 
 # Configuración de logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -236,8 +237,8 @@ def evaluate_open_trades(supabase_client: Optional[Client] = None) -> List[Dict[
     Evalúa los trades teóricos abiertos (status == 'OPEN' y taken == False) en Supabase:
     - 'kotegawa': Cierra por SL fijo o TP fijo (RRR 1:0.85).
     - 'turtle':
-        1) Descarga ventana '1mo' para calcular Donchian Low 10d y evalúa cierre por
-           Stop 2N ('SL') o Trailing Stop 10d ('TRAILING_STOP').
+        1) Descarga ventana '3mo' para calcular Donchian Low 20d y evalúa cierre por
+           Stop 2N ('SL') o Trailing Stop 20d ('TRAILING_STOP').
         2) Si sobrevive, evalúa piramidación (+0.5N hasta máx 4 unidades) actualizando
            entry_price promedio ponderado, stop_loss y strategy_props en la misma fila.
     """
@@ -272,7 +273,7 @@ def evaluate_open_trades(supabase_client: Optional[Client] = None) -> List[Dict[
 
         try:
             ticker_obj = yf.Ticker(ticker)
-            history_period = "1mo" if strategy == "turtle" else "1d"
+            history_period = "3mo" if strategy == "turtle" else "1d"
             data = ticker_obj.history(period=history_period)
             if data.empty:
                 continue
@@ -298,20 +299,20 @@ def evaluate_open_trades(supabase_client: Optional[Client] = None) -> List[Dict[
 
             elif strategy == "turtle":
                 low_series = pd.Series(data["Low"].to_numpy().flatten(), dtype=float)
-                low_10_series = low_series.shift(1).rolling(window=10).min()
-                donchian_low_10 = (
-                    round(float(low_10_series.iloc[-1]), 2)
-                    if len(low_10_series) >= 11 and not pd.isna(low_10_series.iloc[-1])
-                    else round(float(props.get("trailing_stop_10d", stop_loss)), 2)
+                low_20_series = low_series.shift(1).rolling(window=EXIT_WINDOW).min()
+                donchian_low_20 = (
+                    round(float(low_20_series.iloc[-1]), 2)
+                    if len(low_20_series) >= EXIT_WINDOW + 1 and not pd.isna(low_20_series.iloc[-1])
+                    else round(float(props.get("trailing_stop", stop_loss)), 2)
                 )
 
                 stop_2n = float(props.get("stop_2n", stop_loss))
-                effective_stop = max(stop_2n, donchian_low_10)
+                effective_stop = max(stop_2n, donchian_low_20)
 
                 if low_today <= effective_stop:
-                    if donchian_low_10 >= stop_2n and low_today <= donchian_low_10:
+                    if donchian_low_20 >= stop_2n and low_today <= donchian_low_20:
                         exit_reason = "TRAILING_STOP"
-                        exit_price = round(donchian_low_10, 2)
+                        exit_price = round(donchian_low_20, 2)
                     else:
                         exit_reason = "SL"
                         exit_price = round(stop_2n, 2)
@@ -341,12 +342,12 @@ def evaluate_open_trades(supabase_client: Optional[Client] = None) -> List[Dict[
                         )
                         pyramided = True
 
-                    new_effective_stop = round(max(stop_2n, donchian_low_10), 2)
+                    new_effective_stop = round(max(stop_2n, donchian_low_20), 2)
                     props.update({
                         "units": units,
                         "unit_fills": unit_fills,
                         "stop_2n": stop_2n,
-                        "trailing_stop_10d": donchian_low_10,
+                        "trailing_stop": donchian_low_20,
                         "next_pyramid_price": next_pyramid,
                     })
 
@@ -470,9 +471,10 @@ def append_new_trades(
                 "max_units": 4,
                 "unit_fills": [entry_price],
                 "stop_2n": stop_loss,
-                "trailing_stop_10d": cand_props.get("donchian_low_10", stop_loss),
+                "trailing_stop": cand_props.get("donchian_exit_low", stop_loss),
                 "next_pyramid_price": round(entry_price + (0.5 * n_val), 2) if n_val > 0 else None,
-                "donchian_high_20_entry": cand_props.get("donchian_high_20"),
+                "donchian_entry_high_at_entry": cand_props.get("donchian_entry_high"),
+                "turtle_system": "S2",
             }
         else:
             trade_props = {}

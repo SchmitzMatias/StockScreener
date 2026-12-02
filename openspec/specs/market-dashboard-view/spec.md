@@ -114,7 +114,7 @@ The frontend SHALL maintain a top-level `activeStrategy` state (`'kotegawa' | 't
 
 #### Scenario: Rendering Today's Top 5 columns for Turtle strategy
 - **WHEN** `activeStrategy` is `'turtle'` and `Today's top 5` renders candidate rows
-- **THEN** the table displays `Ticker`, `Close`, `Breakout 20d` (`strategy_props.donchian_high_20`), `N (ATR%)` (`strategy_props.n_value` and `strategy_props.atr_pct`), `Stop (2N)` (`stop_loss`), and `Action` (when authenticated), with `-` fallback for missing fields.
+- **THEN** the table displays `Ticker`, `Close`, `Breakout 55d` (`strategy_props.donchian_entry_high`), `N (ATR%)` (`strategy_props.n_value` and `strategy_props.atr_pct`), `Stop (2N)` (`stop_loss`), and `Action` (when authenticated), with `-` fallback for missing fields.
 
 #### Scenario: Rendering Live Positions columns for Turtle strategy
 - **WHEN** `activeStrategy` is `'turtle'` and `Live Positions` renders open real trades

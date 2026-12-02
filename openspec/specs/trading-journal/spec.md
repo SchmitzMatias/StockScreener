@@ -41,7 +41,7 @@ The frontend SHALL allow the authenticated operator to log a new real trade (`ta
 
 #### Scenario: Submitting a new real trade for Turtle with optional target
 - **WHEN** the authenticated operator submits `TradeEntryForm` under `'turtle'` with valid `ticker`, `entry_date`, `entry_price`, `stop_loss > 0`, optional `target` (empty or `> 0`), and optional `notes`
-- **THEN** the system inserts a new record into `public.trades` with `taken = true`, `status = 'OPEN'`, `strategy = 'turtle'`, `target: null` (when left empty), and `strategy_props` initialized with `notes` plus Turtle tracking metadata (`units: 1`, `max_units: 4`, `unit_fills: [entry_price]`, `n_at_entry`, `stop_2n`, `trailing_stop_10d`, `next_pyramid_price` when available from `selectedCandidate`), clears the form, and refreshes `Live Positions`.
+- **THEN** the system inserts a new record into `public.trades` with `taken = true`, `status = 'OPEN'`, `strategy = 'turtle'`, `target: null` (when left empty), and `strategy_props` initialized with `notes` plus Turtle tracking metadata (`units: 1`, `max_units: 4`, `unit_fills: [entry_price]`, `n_at_entry`, `stop_2n`, `trailing_stop` (from `selectedCandidate.strategy_props.donchian_exit_low`, or `stop_loss` when unavailable), `next_pyramid_price`, `turtle_system: "S2"`, and `donchian_entry_high_at_entry` when available from `selectedCandidate.strategy_props.donchian_entry_high`), clears the form, and refreshes `Live Positions`.
 
 ### Requirement: Manual Trade Closure via Lightweight Modal
 The frontend SHALL provide a modal workflow (`CloseTradeModal`) to close an open real position from the `Live Positions` table, supporting exit reasons for both Kotegawa and Turtle strategies.
@@ -52,7 +52,7 @@ The frontend SHALL provide a modal workflow (`CloseTradeModal`) to close an open
 
 #### Scenario: Default exit reason for Turtle positions
 - **WHEN** the authenticated operator opens `CloseTradeModal` for a position where `trade.strategy === 'turtle'`
-- **THEN** the `Motivo de Salida` selector includes `TRAILING_STOP` and defaults to `'TRAILING_STOP'` instead of `'TP'`.
+- **THEN** the `Motivo de Salida` selector includes `TRAILING_STOP` labeled `Trailing Stop (20d / 2N)` and defaults to `'TRAILING_STOP'` instead of `'TP'`.
 
 ### Requirement: Manual Pyramiding for Active Turtle Positions
 The frontend SHALL allow the authenticated operator to record a manual pyramid unit addition on an open real Turtle position (`taken = true`, `strategy = 'turtle'`, `status = 'OPEN'`) when `units < max_units`, recalculating weighted entry price and effective stop loss in Supabase.
@@ -67,4 +67,8 @@ The frontend SHALL allow the authenticated operator to record a manual pyramid u
 
 #### Scenario: Submitting a pyramid fill price and recalculating risk
 - **WHEN** the authenticated operator clicks `[+ Unidad]`, enters a valid `fill_price > 0` in the pyramid modal, and submits
-- **THEN** the system computes `new_units = old_units + 1`, `new_entry_price = ((old_entry * old_units) + fill_price) / new_units`, `new_stop_2n = fill_price - (2.0 * n_at_entry)`, `new_effective_stop = max(new_stop_2n, trailing_stop_10d)`, and `next_pyramid_price = new_units < max_units ? fill_price + (0.5 * n_at_entry) : null`, updates `entry_price`, `stop_loss`, and `strategy_props` (`units`, `unit_fills`, `stop_2n`, `next_pyramid_price`) on that `public.trades` record (`taken = true`), closes the modal, and refreshes dashboard data.
+- **THEN** the system computes `new_units = old_units + 1`, `new_entry_price = ((old_entry * old_units) + fill_price) / new_units`, `new_stop_2n = fill_price - (2.0 * n_at_entry)`, `new_effective_stop = max(new_stop_2n, trailing_stop)` (where `trailing_stop` is `strategy_props.trailing_stop`, or the current `stop_loss` when absent), and `next_pyramid_price = new_units < max_units ? fill_price + (0.5 * n_at_entry) : null`, updates `entry_price`, `stop_loss`, and `strategy_props` (`units`, `unit_fills`, `stop_2n`, `trailing_stop`, `next_pyramid_price`) on that `public.trades` record (`taken = true`), closes the modal, and refreshes dashboard data.
+
+#### Scenario: Displaying the 20-day trailing reference in the pyramid modal
+- **WHEN** the pyramid modal shows the recalculated risk preview
+- **THEN** it labels the values as `Nuevo Stop 2N / Trail 20d` and displays `new_stop_2n` and `strategy_props.trailing_stop`.

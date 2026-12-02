@@ -22,8 +22,10 @@ export interface Top5Candidate {
     n_value?: number | null;
     atr_20?: number | null;
     atr_pct?: number | null;
-    donchian_high_20?: number | null;
-    donchian_low_10?: number | null;
+    donchian_entry_high?: number | null;
+    donchian_exit_low?: number | null;
+    entry_window?: number | null;
+    exit_window?: number | null;
     pyramid_triggers?: {
       unit_2?: number | null;
       unit_3?: number | null;
@@ -188,11 +190,11 @@ export const turtleTop5Columns: ColumnDef<Top5Candidate>[] = [
     cell: (item) => (item.close_price != null ? `$${Number(item.close_price).toFixed(2)}` : '-'),
   },
   {
-    header: 'Breakout 20d',
+    header: 'Breakout 55d',
     accessorKey: 'strategy_props',
     cell: (item) => {
-      const high20 = item.strategy_props?.donchian_high_20;
-      return high20 != null ? `$${Number(high20).toFixed(2)}` : '-';
+      const entryHigh = item.strategy_props?.donchian_entry_high;
+      return entryHigh != null ? `$${Number(entryHigh).toFixed(2)}` : '-';
     },
   },
   {

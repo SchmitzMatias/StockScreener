@@ -1,0 +1,37 @@
+# Tasks
+
+## 1. Motor de señales S2 (`backend/turtle_engine.py`)
+
+- [x] 1.1 Agregar las constantes de módulo `ENTRY_WINDOW = 55` y `EXIT_WINDOW = 20`, y actualizar el docstring de `run_turtle_strategy` a "Sistema 2 – 55/20". Verificar con `python -c "from turtle_engine import ENTRY_WINDOW, EXIT_WINDOW; print(ENTRY_WINDOW, EXIT_WINDOW)"` desde `backend/`, que debe imprimir `55 20`.
+- [x] 1.2 Reemplazar `High_20` / `Low_10` por `High_55 = shift(1).rolling(ENTRY_WINDOW).max()` y `Low_20 = shift(1).rolling(EXIT_WINDOW).min()` en el cálculo, en el `dropna` y en el filtro `Close >= High_55`, sin tocar `ATR_20`, `Avg_Vol_20`, `SMA_200` ni el límite `ATR_20 <= 10.00`. Verificar con una búsqueda: no deben quedar `High_20` / `Low_10` en `turtle_engine.py`.
+- [x] 1.3 Cambiar el payload del candidato: `donchian_entry_high` (High_55), `donchian_exit_low` (Low_20), `entry_window: ENTRY_WINDOW`, `exit_window: EXIT_WINDOW`, y eliminar `donchian_high_20` / `donchian_low_10`. Verificar con el test de 1.5.
+- [x] 1.4 En `backend/test_multi_strategy.py`, extender `_make_batch_df` con un parámetro opcional (por ejemplo `spike_high` y `spike_offset`) que inserte un máximo entre 21 y 55 ruedas antes de la última. Confirmar que los tickers T1–T5 siguen rompiendo el máximo de 55 días (precios planos). Verificar que `TestTurtleEngine` sigue devolviendo `["T5","T4","T3","T2","T1"]`.
+- [x] 1.5 Actualizar `test_filtering_and_ranking_top5_and_schema`: claves esperadas `donchian_entry_high`, `donchian_exit_low`, `entry_window`, `exit_window` (con `assertEqual` a 55 y 20) y `assertNotIn` para `donchian_high_20` / `donchian_low_10`. Agregar un ticker `BREAK20ONLY` (con spike unas 30 ruedas atrás por encima de `last_close`) que no debe aparecer en los resultados. Verificar con `python -m unittest test_multi_strategy.TestTurtleEngine -v` en verde.
+
+## 2. Pipeline de posiciones abiertas y mocks (`backend/data_loader.py`)
+
+- [x] 2.1 En `evaluate_open_trades`, importar `EXIT_WINDOW` desde `turtle_engine`, cambiar `history_period` de `"1mo"` a `"3mo"` para `turtle`, calcular `low_series.shift(1).rolling(EXIT_WINDOW).min()` con el umbral de longitud `>= EXIT_WINDOW + 1`, y usar como fallback `props.get("trailing_stop", stop_loss)`. Renombrar la variable local `donchian_low_10` a `donchian_low_20` y actualizar el docstring (3mo / 20d). Verificar con una búsqueda: no deben quedar `rolling(window=10)`, `trailing_stop_10d` ni `"1mo"` en el bloque turtle.
+- [x] 2.2 Persistir `"trailing_stop": donchian_low_20` en `props.update(...)` en lugar de `trailing_stop_10d`, sin tocar el bucle de piramidación (+0.5N, `max_units = 4`, `stop_2n = fill - 2N`) ni la regla `TRAILING_STOP` frente a `SL`. Verificar con el test de 2.5.
+- [x] 2.3 En `append_new_trades` (rama turtle), sembrar `trailing_stop = cand_props.get("donchian_exit_low", stop_loss)`, `donchian_entry_high_at_entry = cand_props.get("donchian_entry_high")` y `turtle_system = "S2"`, y eliminar `trailing_stop_10d` / `donchian_high_20_entry`. Verificar con el test de 2.6.
+- [x] 2.4 En `TestDataLoaderMultiStrategy`, cambiar `_make_history_df` a unas 30 velas (`periods=30`, parámetro renombrado a `low_prev`) para que el `rolling(20)` produzca valor real. Agregar una aserción en el mock de `yf.Ticker` que verifique `history` llamado con `period="3mo"` para `turtle`. Verificar que el test corre en verde.
+- [x] 2.5 Actualizar `test_evaluate_open_trades_turtle_trailing_stop_sl_and_pyramiding`: `trailing_stop_10d` → `trailing_stop` en las props y comentarios "Donchian 20d". Mantener las expectativas (NVDA `TRAILING_STOP` @105, AMD `SL` @96, MSFT piramidado a 100.5 / stop 97 / 2 unidades / next 102) y agregar `assertEqual(msft["strategy_props"]["trailing_stop"], 95.0)`. Agregar un caso con historia de menos de 21 velas que use `strategy_props.trailing_stop` como fallback. Verificar en verde.
+- [x] 2.6 Actualizar `test_append_new_trades_portfolio_heat_limit_5`: candidatos con `donchian_exit_low` / `donchian_entry_high`, y aserciones para el trade insertado C2 (`trailing_stop == 55.0`, `donchian_entry_high_at_entry == 59.0`, `turtle_system == "S2"`, sin `trailing_stop_10d`). Verificar con `python -m unittest test_multi_strategy -v` en verde (suite completa).
+
+## 3. Frontend React
+
+- [x] 3.1 `DashboardTables.tsx`: en la interfaz `Top5Candidate.strategy_props`, reemplazar `donchian_high_20` / `donchian_low_10` por `donchian_entry_high`, `donchian_exit_low`, `entry_window`, `exit_window`. Cambiar la columna `'Breakout 20d'` a `'Breakout 55d'`, leyendo `strategy_props?.donchian_entry_high` (variable `entryHigh`) y mostrando `-` si falta. Verificar visualmente en `npm run dev` con la estrategia `turtle`.
+- [x] 3.2 `CloseTradeModal.tsx`: cambiar el label de la opción `TRAILING_STOP` a `TRAILING_STOP — Trailing Stop (20d / 2N)` sin cambiar el valor del enum. Verificar abriendo el modal en una posición turtle.
+- [x] 3.3 `PyramidTradeModal.tsx`: reemplazar `trailingStop10d` / `props.trailing_stop_10d` por `trailingStop = Number(props.trailing_stop ?? oldStop ?? 0)`, usarlo en `newEffectiveStop = max(newStop2n, trailingStop)`, persistir `trailing_stop` en `updatedProps` y cambiar el label a `Nuevo Stop 2N / Trail 20d:`. Verificar con un trade de prueba que el stop resultante es `max(fill - 2N, trailing_stop)`.
+- [x] 3.4 `TradeEntryForm.tsx`: sembrar `trailing_stop` desde `candProps?.donchian_exit_low` (o `stopRounded`), `donchian_entry_high_at_entry` desde `candProps?.donchian_entry_high` cuando exista, y `turtle_system: 'S2'`. Eliminar `trailing_stop_10d` / `donchian_high_20_entry` y renombrar la variable a `trailingStop`. Verificar con un Quick-Add turtle que el registro insertado tenga esas claves.
+- [x] 3.5 Confirmar que no quedan referencias viejas en `frontend/src` (búsqueda de `donchian_high_20|donchian_low_10|trailing_stop_10d|10d|Breakout 20d`, sin resultados) y que `npm run lint` y `npm run build` pasan sin errores en `frontend/`.
+
+## 4. Integración y puesta en marcha
+
+- [x] 4.1 Confirmar que no quedan claves ni ventanas S1 en el pipeline activo: búsqueda de `donchian_high_20|donchian_low_10|trailing_stop_10d|High_20|Low_10` en `backend/turtle_engine.py`, `backend/data_loader.py`, `backend/test_multi_strategy.py` y `frontend/src`, sin resultados. Los scripts legacy `turtle_ar.py`, `turtle_script.py` y `turtle_small.py` quedan fuera de alcance.
+- [x] 4.2 (Operador) Ejecutar el `DELETE` manual de `strategy = 'turtle'` en `public.trades` y `public.screener_candidates` en Supabase, y verificar que `select count(*) from trades where strategy = 'turtle'` y la misma consulta sobre `screener_candidates` devuelven `0` antes del primer run S2.
+- [x] 4.3 Correr el pipeline (`python data_loader.py` en `backend/` o el workflow `daily_run.yml`) y verificar en Supabase que los candidatos turtle nuevos tienen `entry_window = 55` / `exit_window = 20`, y que los mocks insertados tienen `turtle_system = "S2"` y `trailing_stop`. Si no hay rupturas de 55 días ese día, el log debe mostrar "Las Tortugas esperan".
+
+## Workflow follow-up
+
+- Archivar primero el change `multi-strategy-turtle-backend` (completo, sin archivar) para que `turtle-strategy-engine` y los requisitos Tortuga de `persistence-pipeline` existan en `openspec/specs/`. Recién después archivar `turtle-system2-migration`.
+- Verificar después del archivo que `openspec/specs/turtle-strategy-engine/spec.md` describe S2 (55/20) y que `market-dashboard-view` / `trading-journal` reflejan `Breakout 55d` y `trailing_stop`.

@@ -29,6 +29,11 @@ def _make_batch_df(ticker_specs):
         lows = closes - (tr_range / 2.0)
         vols = np.full(n_rows, vol, dtype=float)
 
+        spike_high = spec.get("spike_high")
+        spike_offset = spec.get("spike_offset")
+        if spike_high is not None and spike_offset is not None and spike_offset < n_rows:
+            highs[-1 - spike_offset] = spike_high
+
         closes[-1] = last_close
         highs[-1] = last_close + (tr_range / 2.0)
         lows[-1] = last_close - (tr_range / 2.0)
@@ -114,6 +119,15 @@ class TestTurtleEngine(unittest.TestCase):
             "LOWVOL": {"rows": 220, "base": 100.0, "tr": 2.0, "vol": 500_000, "last_close": 120.0},
             "HIGHATR": {"rows": 220, "base": 100.0, "tr": 12.0, "vol": 2_000_000, "last_close": 120.0},
             "NOBREAK": {"rows": 220, "base": 100.0, "tr": 2.0, "vol": 2_000_000, "last_close": 99.0},
+            "BREAK20ONLY": {
+                "rows": 220,
+                "base": 100.0,
+                "tr": 2.0,
+                "vol": 2_000_000,
+                "last_close": 110.0,
+                "spike_high": 115.0,
+                "spike_offset": 30,
+            },
             "T1": {"rows": 220, "base": 100.0, "tr": 2.0, "vol": 2_000_000, "last_close": 110.0},
             "T2": {"rows": 220, "base": 100.0, "tr": 4.0, "vol": 2_000_000, "last_close": 110.0},
             "T3": {"rows": 220, "base": 100.0, "tr": 6.0, "vol": 2_000_000, "last_close": 110.0},
@@ -137,8 +151,10 @@ class TestTurtleEngine(unittest.TestCase):
             "n_value",
             "atr_20",
             "atr_pct",
-            "donchian_high_20",
-            "donchian_low_10",
+            "donchian_entry_high",
+            "donchian_exit_low",
+            "entry_window",
+            "exit_window",
             "sma_200",
             "avg_vol_20",
             "stop_distance_n",
@@ -146,14 +162,19 @@ class TestTurtleEngine(unittest.TestCase):
         ]:
             self.assertIn(key, props)
 
+        self.assertEqual(props["entry_window"], 55)
+        self.assertEqual(props["exit_window"], 20)
+        self.assertNotIn("donchian_high_20", props)
+        self.assertNotIn("donchian_low_10", props)
+        self.assertNotIn("BREAK20ONLY", [r["ticker"] for r in results])
         self.assertEqual(set(props["pyramid_triggers"].keys()), {"unit_2", "unit_3", "unit_4"})
 
 
 class TestDataLoaderMultiStrategy(unittest.TestCase):
-    def _make_history_df(self, low_prev_10, low_today, high_today):
-        dates = pd.date_range("2025-10-01", periods=15, freq="B")
-        lows = np.full(15, low_prev_10, dtype=float)
-        highs = np.full(15, low_prev_10 + 5.0, dtype=float)
+    def _make_history_df(self, low_prev, low_today, high_today, periods=30):
+        dates = pd.date_range("2025-10-01", periods=periods, freq="B")
+        lows = np.full(periods, low_prev, dtype=float)
+        highs = np.full(periods, low_prev + 5.0, dtype=float)
         lows[-1] = low_today
         highs[-1] = high_today
         return pd.DataFrame({"High": highs, "Low": lows, "Close": highs - 1.0}, index=dates)
@@ -161,7 +182,7 @@ class TestDataLoaderMultiStrategy(unittest.TestCase):
     def test_evaluate_open_trades_turtle_trailing_stop_sl_and_pyramiding(self):
         client = FakeSupabaseClient({
             "trades": [
-                # 1. Cierre por TRAILING_STOP (Donchian 10d = 105 > stop_2n = 96, low_today = 104)
+                # 1. Cierre por TRAILING_STOP (Donchian 20d = 105 > stop_2n = 96, low_today = 104)
                 {
                     "id": 1,
                     "ticker": "NVDA",
@@ -178,11 +199,11 @@ class TestDataLoaderMultiStrategy(unittest.TestCase):
                         "max_units": 4,
                         "unit_fills": [100.0],
                         "stop_2n": 96.0,
-                        "trailing_stop_10d": 105.0,
+                        "trailing_stop": 105.0,
                         "next_pyramid_price": 101.0,
                     },
                 },
-                # 2. Cierre por SL 2N (stop_2n = 96 > donchian_10d = 90, low_today = 95)
+                # 2. Cierre por SL 2N (stop_2n = 96 > donchian_20d = 90, low_today = 95)
                 {
                     "id": 2,
                     "ticker": "AMD",
@@ -199,7 +220,7 @@ class TestDataLoaderMultiStrategy(unittest.TestCase):
                         "max_units": 4,
                         "unit_fills": [100.0],
                         "stop_2n": 96.0,
-                        "trailing_stop_10d": 90.0,
+                        "trailing_stop": 90.0,
                         "next_pyramid_price": 101.0,
                     },
                 },
@@ -220,7 +241,28 @@ class TestDataLoaderMultiStrategy(unittest.TestCase):
                         "max_units": 4,
                         "unit_fills": [100.0],
                         "stop_2n": 96.0,
-                        "trailing_stop_10d": 95.0,
+                        "trailing_stop": 95.0,
+                        "next_pyramid_price": 101.0,
+                    },
+                },
+                # 4. Historia insuficiente (< 21 velas): usa fallback a strategy_props.trailing_stop (102.0)
+                {
+                    "id": 4,
+                    "ticker": "SHORT_HIST",
+                    "strategy": "turtle",
+                    "taken": False,
+                    "status": "OPEN",
+                    "entry_date": "2025-10-01",
+                    "entry_price": 100.0,
+                    "target": None,
+                    "stop_loss": 96.0,
+                    "strategy_props": {
+                        "n_at_entry": 2.0,
+                        "units": 1,
+                        "max_units": 4,
+                        "unit_fills": [100.0],
+                        "stop_2n": 96.0,
+                        "trailing_stop": 102.0,
                         "next_pyramid_price": 101.0,
                     },
                 },
@@ -228,20 +270,26 @@ class TestDataLoaderMultiStrategy(unittest.TestCase):
         })
 
         histories = {
-            "NVDA": self._make_history_df(low_prev_10=105.0, low_today=104.0, high_today=108.0),
-            "AMD": self._make_history_df(low_prev_10=90.0, low_today=95.0, high_today=99.0),
-            "MSFT": self._make_history_df(low_prev_10=95.0, low_today=99.5, high_today=101.5),
+            "NVDA": self._make_history_df(low_prev=105.0, low_today=104.0, high_today=108.0),
+            "AMD": self._make_history_df(low_prev=90.0, low_today=95.0, high_today=99.0),
+            "MSFT": self._make_history_df(low_prev=95.0, low_today=99.5, high_today=101.5),
+            "SHORT_HIST": self._make_history_df(low_prev=80.0, low_today=101.0, high_today=105.0, periods=15),
         }
+        ticker_mocks = {}
 
         def fake_ticker(sym):
             m = MagicMock()
             m.history.return_value = histories[sym]
+            ticker_mocks[sym] = m
             return m
 
         with patch.object(data_loader.yf, "Ticker", side_effect=fake_ticker):
             closed = data_loader.evaluate_open_trades(client)
 
-        self.assertEqual(len(closed), 2)
+        for sym, m in ticker_mocks.items():
+            m.history.assert_called_once_with(period="3mo")
+
+        self.assertEqual(len(closed), 3)
         nvda = client.storage["trades"][0]
         self.assertEqual(nvda["status"], "CLOSED")
         self.assertEqual(nvda["exit_reason"], "TRAILING_STOP")
@@ -258,7 +306,13 @@ class TestDataLoaderMultiStrategy(unittest.TestCase):
         self.assertEqual(msft["stop_loss"], 97.0)     # max(101 - 2*2, 95) = 97.0
         self.assertEqual(msft["strategy_props"]["units"], 2)
         self.assertEqual(msft["strategy_props"]["unit_fills"], [100.0, 101.0])
+        self.assertEqual(msft["strategy_props"]["trailing_stop"], 95.0)
         self.assertEqual(msft["strategy_props"]["next_pyramid_price"], 102.0)
+
+        short_hist = client.storage["trades"][3]
+        self.assertEqual(short_hist["status"], "CLOSED")
+        self.assertEqual(short_hist["exit_reason"], "TRAILING_STOP")
+        self.assertEqual(short_hist["exit_price"], 102.0)
 
     def test_append_new_trades_portfolio_heat_limit_5(self):
         open_4 = [
@@ -268,18 +322,24 @@ class TestDataLoaderMultiStrategy(unittest.TestCase):
         client = FakeSupabaseClient({"trades": open_4})
 
         candidates = [
-            {"ticker": "C1", "close_price": 50.0, "score": 3.0, "target": None, "stop_loss": 46.0, "strategy_props": {"n_value": 2.0, "donchian_low_10": 47.0, "donchian_high_20": 49.5}},
-            {"ticker": "C2", "close_price": 60.0, "score": 5.5, "target": None, "stop_loss": 54.0, "strategy_props": {"n_value": 3.0, "donchian_low_10": 55.0, "donchian_high_20": 59.0}},
-            {"ticker": "C3", "close_price": 70.0, "score": 4.0, "target": None, "stop_loss": 64.0, "strategy_props": {"n_value": 3.0, "donchian_low_10": 65.0, "donchian_high_20": 69.0}},
-            {"ticker": "C4", "close_price": 80.0, "score": 2.0, "target": None, "stop_loss": 74.0, "strategy_props": {"n_value": 3.0, "donchian_low_10": 75.0, "donchian_high_20": 79.0}},
-            {"ticker": "C5", "close_price": 90.0, "score": 1.0, "target": None, "stop_loss": 84.0, "strategy_props": {"n_value": 3.0, "donchian_low_10": 85.0, "donchian_high_20": 89.0}},
+            {"ticker": "C1", "close_price": 50.0, "score": 3.0, "target": None, "stop_loss": 46.0, "strategy_props": {"n_value": 2.0, "donchian_exit_low": 47.0, "donchian_entry_high": 49.5}},
+            {"ticker": "C2", "close_price": 60.0, "score": 5.5, "target": None, "stop_loss": 54.0, "strategy_props": {"n_value": 3.0, "donchian_exit_low": 55.0, "donchian_entry_high": 59.0}},
+            {"ticker": "C3", "close_price": 70.0, "score": 4.0, "target": None, "stop_loss": 64.0, "strategy_props": {"n_value": 3.0, "donchian_exit_low": 65.0, "donchian_entry_high": 69.0}},
+            {"ticker": "C4", "close_price": 80.0, "score": 2.0, "target": None, "stop_loss": 74.0, "strategy_props": {"n_value": 3.0, "donchian_exit_low": 75.0, "donchian_entry_high": 79.0}},
+            {"ticker": "C5", "close_price": 90.0, "score": 1.0, "target": None, "stop_loss": 84.0, "strategy_props": {"n_value": 3.0, "donchian_exit_low": 85.0, "donchian_entry_high": 89.0}},
         ]
 
         inserted = data_loader.append_new_trades(candidates, "2026-11-17", strategy="turtle", supabase_client=client)
         self.assertEqual(len(inserted), 1)
         self.assertEqual(inserted[0]["ticker"], "C2")
         self.assertIsNone(inserted[0]["target"])
-        self.assertEqual(inserted[0]["strategy_props"]["units"], 1)
+        c2_props = inserted[0]["strategy_props"]
+        self.assertEqual(c2_props["units"], 1)
+        self.assertEqual(c2_props["trailing_stop"], 55.0)
+        self.assertEqual(c2_props["donchian_entry_high_at_entry"], 59.0)
+        self.assertEqual(c2_props["turtle_system"], "S2")
+        self.assertNotIn("trailing_stop_10d", c2_props)
+        self.assertNotIn("donchian_high_20_entry", c2_props)
 
         # Con 5 abiertas, no debe abrir ninguna más
         inserted_full = data_loader.append_new_trades(candidates, "2026-11-17", strategy="turtle", supabase_client=client)

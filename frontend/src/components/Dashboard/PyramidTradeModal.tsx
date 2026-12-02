@@ -41,7 +41,7 @@ export const PyramidTradeModal: React.FC<PyramidTradeModalProps> = ({
         : oldEntry > oldStop
           ? Number(((oldEntry - oldStop) / 2).toFixed(2))
           : 0;
-    const trailingStop10d = Number(props.trailing_stop_10d ?? oldStop ?? 0);
+    const trailingStop = Number(props.trailing_stop ?? oldStop ?? 0);
 
     const fillNum = Number(fillPrice);
     const hasValidFill =
@@ -56,7 +56,7 @@ export const PyramidTradeModal: React.FC<PyramidTradeModalProps> = ({
         : null;
     const newEffectiveStop =
         newStop2n != null
-            ? Number(Math.max(newStop2n, trailingStop10d).toFixed(2))
+            ? Number(Math.max(newStop2n, trailingStop).toFixed(2))
             : null;
     const nextPyramidPrice =
         hasValidFill && newUnits < maxUnits && nAtEntry > 0
@@ -91,7 +91,7 @@ export const PyramidTradeModal: React.FC<PyramidTradeModalProps> = ({
             max_units: maxUnits,
             unit_fills: [...existingFills, Number(fillNum.toFixed(2))],
             stop_2n: newStop2n,
-            trailing_stop_10d: trailingStop10d,
+            trailing_stop: trailingStop,
             next_pyramid_price: nextPyramidPrice,
         };
 
@@ -210,9 +210,9 @@ export const PyramidTradeModal: React.FC<PyramidTradeModalProps> = ({
                                 <span className="font-semibold text-slate-100">${newEntryPrice.toFixed(2)}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-400">Nuevo Stop 2N / Trail 10d:</span>
+                                <span className="text-slate-400">Nuevo Stop 2N / Trail 20d:</span>
                                 <span className="text-slate-300">
-                                    ${newStop2n.toFixed(2)} / ${trailingStop10d.toFixed(2)}
+                                    ${newStop2n.toFixed(2)} / ${trailingStop.toFixed(2)}
                                 </span>
                             </div>
                             <div className="flex justify-between">

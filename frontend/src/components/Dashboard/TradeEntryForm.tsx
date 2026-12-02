@@ -155,9 +155,9 @@ export const TradeEntryForm: React.FC<TradeEntryFormProps> = ({
                 nInferred != null
                     ? Number((entryRounded - 2.0 * nInferred).toFixed(2))
                     : stopRounded;
-            const trailingStop10d =
-                candProps?.donchian_low_10 != null
-                    ? Number(candProps.donchian_low_10)
+            const trailingStop =
+                candProps?.donchian_exit_low != null
+                    ? Number(candProps.donchian_exit_low)
                     : stopRounded;
             const nextPyramidPrice =
                 nInferred != null
@@ -172,10 +172,11 @@ export const TradeEntryForm: React.FC<TradeEntryFormProps> = ({
                 max_units: 4,
                 unit_fills: [entryRounded],
                 stop_2n: stop2n,
-                trailing_stop_10d: trailingStop10d,
+                trailing_stop: trailingStop,
                 next_pyramid_price: nextPyramidPrice,
-                ...(candProps?.donchian_high_20 != null
-                    ? { donchian_high_20_entry: Number(candProps.donchian_high_20) }
+                turtle_system: 'S2',
+                ...(candProps?.donchian_entry_high != null
+                    ? { donchian_entry_high_at_entry: Number(candProps.donchian_entry_high) }
                     : {}),
             };
         };

@@ -221,7 +221,7 @@ export const CloseTradeModal: React.FC<CloseTradeModalProps> = ({
                             className="bg-slate-900/50 border border-slate-700 rounded p-1.5 text-slate-100 focus:ring-1 focus:ring-accent focus:outline-none"
                         >
                             <option value="TP">TP — Take Profit</option>
-                            <option value="TRAILING_STOP">TRAILING_STOP — Trailing Stop (10d / 2N)</option>
+                            <option value="TRAILING_STOP">TRAILING_STOP — Trailing Stop (20d / 2N)</option>
                             <option value="SL">SL — Stop Loss</option>
                             <option value="MANUAL">MANUAL — Cierre Manual</option>
                             <option value="TIME_STOP">TIME_STOP — Time Stop</option>

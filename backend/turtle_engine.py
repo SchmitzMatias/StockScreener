@@ -6,6 +6,9 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
+ENTRY_WINDOW = 55
+EXIT_WINDOW = 20
+
 
 def _stack_batch_dataframe(df_raw: pd.DataFrame) -> pd.DataFrame:
     """Apila un DataFrame batch de yfinance en MultiIndex (Date, Ticker)."""
@@ -28,13 +31,13 @@ def _stack_batch_dataframe(df_raw: pd.DataFrame) -> pd.DataFrame:
 
 def run_turtle_strategy(df_raw: pd.DataFrame) -> List[Dict[str, Any]]:
     """
-    Motor vectorizado de Trend Following (Sistema Tortugas S1 - 20 días)
+    Motor vectorizado de Trend Following (Sistema Tortugas S2 - 55/20 días)
     sobre el DataFrame batch histórico del S&P 500.
 
     Filtros:
       - Close > SMA_200
       - Avg_Vol_20 > 1_000_000
-      - Close >= High_20 (máximo de las 20 ruedas previas, excluyendo hoy)
+      - Close >= High_55 (máximo de las 55 ruedas previas, excluyendo hoy)
       - ATR_20 <= 10.00 (control de riesgo nominal)
 
     Retorna hasta el Top 5 ordenado por ATR_Pct descendente bajo el contrato
@@ -53,8 +56,8 @@ def run_turtle_strategy(df_raw: pd.DataFrame) -> List[Dict[str, Any]]:
     grouped = df_stacked.groupby(level="Ticker")
 
     df_stacked["SMA_200"] = grouped["Close"].transform(lambda x: x.rolling(200).mean())
-    df_stacked["High_20"] = grouped["High"].transform(lambda x: x.shift(1).rolling(20).max())
-    df_stacked["Low_10"] = grouped["Low"].transform(lambda x: x.shift(1).rolling(10).min())
+    df_stacked["High_55"] = grouped["High"].transform(lambda x: x.shift(1).rolling(ENTRY_WINDOW).max())
+    df_stacked["Low_20"] = grouped["Low"].transform(lambda x: x.shift(1).rolling(EXIT_WINDOW).min())
     df_stacked["Avg_Vol_20"] = grouped["Volume"].transform(lambda x: x.rolling(20).mean())
 
     prev_close = grouped["Close"].shift(1)
@@ -74,7 +77,7 @@ def run_turtle_strategy(df_raw: pd.DataFrame) -> List[Dict[str, Any]]:
 
     # Descartar activos sin historia suficiente o con NaN en indicadores críticos
     valid_df = last_day_df.dropna(
-        subset=["Close", "SMA_200", "High_20", "Low_10", "Avg_Vol_20", "ATR_20", "ATR_Pct"]
+        subset=["Close", "SMA_200", "High_55", "Low_20", "Avg_Vol_20", "ATR_20", "ATR_Pct"]
     )
     if valid_df.empty:
         logger.info("[turtle] Ningún ticker cuenta con historia válida suficiente (>= 200 ruedas).")
@@ -83,7 +86,7 @@ def run_turtle_strategy(df_raw: pd.DataFrame) -> List[Dict[str, Any]]:
     filtered_df = valid_df[
         (valid_df["Close"] > valid_df["SMA_200"])
         & (valid_df["Avg_Vol_20"] > 1_000_000)
-        & (valid_df["Close"] >= valid_df["High_20"])
+        & (valid_df["Close"] >= valid_df["High_55"])
         & (valid_df["ATR_20"] <= 10.00)
     ]
 
@@ -111,8 +114,10 @@ def run_turtle_strategy(df_raw: pd.DataFrame) -> List[Dict[str, Any]]:
                     "n_value": n_val,
                     "atr_20": n_val,
                     "atr_pct": atr_pct,
-                    "donchian_high_20": round(float(row["High_20"]), 2),
-                    "donchian_low_10": round(float(row["Low_10"]), 2),
+                    "donchian_entry_high": round(float(row["High_55"]), 2),
+                    "donchian_exit_low": round(float(row["Low_20"]), 2),
+                    "entry_window": ENTRY_WINDOW,
+                    "exit_window": EXIT_WINDOW,
                     "sma_200": round(float(row["SMA_200"]), 2),
                     "avg_vol_20": int(round(float(row["Avg_Vol_20"]))),
                     "stop_distance_n": 2.0,
