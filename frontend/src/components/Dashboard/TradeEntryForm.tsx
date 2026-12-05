@@ -112,6 +112,7 @@ export const TradeEntryForm: React.FC<TradeEntryFormProps> = ({
         const targetNum = targetTrimmed !== '' ? Number(targetTrimmed) : null;
         const stopLossNum = Number(stopLoss);
         const isTurtle = strategy === 'turtle';
+        const isGarp = strategy === 'garp';
 
         if (!cleanTicker) {
             setSubmitError('El ticker es obligatorio.');
@@ -125,7 +126,7 @@ export const TradeEntryForm: React.FC<TradeEntryFormProps> = ({
             setSubmitError('Entry Price y Stop Loss deben ser valores numéricos mayores a 0.');
             return;
         }
-        if (!isTurtle && (targetNum == null || !Number.isFinite(targetNum) || targetNum <= 0)) {
+        if (!isTurtle && !isGarp && (targetNum == null || !Number.isFinite(targetNum) || targetNum <= 0)) {
             setSubmitError('Target debe ser un valor numérico mayor a 0.');
             return;
         }
@@ -136,6 +137,35 @@ export const TradeEntryForm: React.FC<TradeEntryFormProps> = ({
 
         const buildStrategyProps = (): Record<string, any> => {
             const baseNotes = notes.trim() ? { notes: notes.trim() } : {};
+            if (isGarp) {
+                const entryRounded = Number(entryNum.toFixed(2));
+                const stopRounded = Number(stopLossNum.toFixed(2));
+                const matchesCandidate =
+                    selectedCandidate?.ticker?.trim().toUpperCase() === cleanTicker;
+                const candProps = matchesCandidate ? selectedCandidate?.strategy_props : undefined;
+
+                return {
+                    ...baseNotes,
+                    initial_stop: stopRounded,
+                    active_stop: stopRounded,
+                    highest_high: entryRounded,
+                    trailing_activated: false,
+                    trailing_activation_price: Number((entryRounded * 1.15).toFixed(2)),
+                    trailing_activation_pct: 15.0,
+                    trailing_distance_pct: 10.0,
+                    consecutive_below_sma200: 0,
+                    ...(candProps?.sma_200 != null ? { sma_200_at_entry: Number(candProps.sma_200) } : {}),
+                    ...(candProps?.pe_ratio != null ? { pe_ratio: Number(candProps.pe_ratio) } : {}),
+                    ...(candProps?.pe_source != null ? { pe_source: String(candProps.pe_source) } : {}),
+                    ...(candProps?.roe_pct != null ? { roe_pct: Number(candProps.roe_pct) } : {}),
+                    ...(candProps?.debt_to_equity != null
+                        ? { debt_to_equity: Number(candProps.debt_to_equity) }
+                        : {}),
+                    ...(candProps?.revenue_growth_pct != null
+                        ? { revenue_growth_pct: Number(candProps.revenue_growth_pct) }
+                        : {}),
+                };
+            }
             if (!isTurtle) {
                 return baseNotes;
             }
@@ -189,7 +219,7 @@ export const TradeEntryForm: React.FC<TradeEntryFormProps> = ({
                 taken: true,
                 entry_date: entryDate,
                 entry_price: Number(entryNum.toFixed(2)),
-                target: targetNum != null ? Number(targetNum.toFixed(2)) : null,
+                target: isGarp ? null : targetNum != null ? Number(targetNum.toFixed(2)) : null,
                 stop_loss: Number(stopLossNum.toFixed(2)),
                 status: 'OPEN',
                 exit_date: null,
@@ -390,23 +420,25 @@ export const TradeEntryForm: React.FC<TradeEntryFormProps> = ({
                 />
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-                <div className="flex flex-col gap-1">
-                    <label htmlFor="trade-target" className="text-slate-400 font-medium">
-                        {strategy === 'turtle' ? 'Target (Opcional)' : 'Target'}
-                    </label>
-                    <input
-                        id="trade-target"
-                        type="number"
-                        step="0.01"
-                        min="0.01"
-                        required={strategy !== 'turtle'}
-                        value={target}
-                        onChange={(e) => setTarget(e.target.value)}
-                        placeholder={strategy === 'turtle' ? 'N/A (Trailing Stop)' : '0.00'}
-                        className="bg-slate-900/50 border border-slate-700 rounded p-1.5 text-slate-100 focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-slate-600"
-                    />
-                </div>
+            <div className={strategy === 'garp' ? 'grid grid-cols-1 gap-2' : 'grid grid-cols-2 gap-2'}>
+                {strategy !== 'garp' && (
+                    <div className="flex flex-col gap-1">
+                        <label htmlFor="trade-target" className="text-slate-400 font-medium">
+                            {strategy === 'turtle' ? 'Target (Opcional)' : 'Target'}
+                        </label>
+                        <input
+                            id="trade-target"
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            required={strategy !== 'turtle'}
+                            value={target}
+                            onChange={(e) => setTarget(e.target.value)}
+                            placeholder={strategy === 'turtle' ? 'N/A (Trailing Stop)' : '0.00'}
+                            className="bg-slate-900/50 border border-slate-700 rounded p-1.5 text-slate-100 focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-slate-600"
+                        />
+                    </div>
+                )}
 
                 <div className="flex flex-col gap-1">
                     <label htmlFor="trade-stop-loss" className="text-slate-400 font-medium">

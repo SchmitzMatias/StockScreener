@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 import logging
 from typing import List
 
@@ -10,15 +11,17 @@ def calculate_rsi(series: pd.Series, periods: int = 14) -> pd.Series:
     que es exactamente el mismo algoritmo que usa pandas-ta por defecto.
     """
     delta = series.diff()
-    gain = delta.where(delta > 0, 0)
-    loss = -delta.where(delta < 0, 0)
+    gain = delta.where(delta > 0, 0.0)
+    loss = -delta.where(delta < 0, 0.0)
     
     # Wilder's smoothing (RMA) usa ewm con alpha=1/periods
     avg_gain = gain.ewm(alpha=1/periods, adjust=False, min_periods=periods).mean()
     avg_loss = loss.ewm(alpha=1/periods, adjust=False, min_periods=periods).mean()
     
-    rs = avg_gain / avg_loss
-    rsi = 100 - (100 / (1 + rs))
+    rs = avg_gain / avg_loss.replace(0.0, np.nan)
+    rsi = 100.0 - (100.0 / (1.0 + rs))
+    rsi = rsi.where(~((avg_loss == 0) & (avg_gain > 0)), 100.0)
+    rsi = rsi.where(~((avg_loss == 0) & (avg_gain == 0)), 50.0)
     return rsi
 
 def process_technical_indicators(df: pd.DataFrame) -> pd.DataFrame:

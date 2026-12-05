@@ -186,11 +186,15 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
                     <div className='hidden lg:block min-w-0'>
                         <h1 className='text-base xl:text-lg 2xl:text-2xl font-bold leading-tight whitespace-nowrap'>Stock Screener</h1>
                         <p className='hidden xl:block text-[11px] 2xl:text-sm text-slate-400 leading-tight truncate'>
-                            {activeStrategy === 'turtle' ? 'Trend Following (Turtle)' : 'Mean Reversion (Kotegawa)'}
+                            {activeStrategy === 'turtle'
+                                ? 'Trend Following (Turtle)'
+                                : activeStrategy === 'garp'
+                                  ? 'GARP + Pullback'
+                                  : 'Mean Reversion (Kotegawa)'}
                         </p>
                     </div>
                     <div
-                        className="inline-flex items-center rounded-md bg-slate-900/80 border border-slate-700/80 p-0.5 w-fit"
+                        className="inline-flex flex-wrap items-center gap-0.5 rounded-md bg-slate-900/80 border border-slate-700/80 p-0.5 w-fit max-w-full"
                         role="group"
                         aria-label="Selector de estrategia"
                     >
@@ -215,6 +219,17 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
                             }`}
                         >
                             Turtle
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => onStrategyChange('garp')}
+                            className={`px-1.5 py-0.5 xl:px-2 text-[10px] xl:text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
+                                activeStrategy === 'garp'
+                                    ? 'bg-accent/20 text-accent border border-accent/40'
+                                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                            }`}
+                        >
+                            GARP
                         </button>
                     </div>
                 </div>

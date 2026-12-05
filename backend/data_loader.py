@@ -152,15 +152,16 @@ def download_historical_data(tickers: List[str], period: str = "250d") -> pd.Dat
         logger.error(f"Error al descargar datos históricos en batch: {e}")
         return pd.DataFrame()
 
-def get_ticker_fundamentals(ticker: str) -> Dict[str, Any]:
+def get_ticker_fundamentals(ticker: str, include_calendar: bool = True) -> Dict[str, Any]:
     """
-    Extrae los datos fundamentales (objeto 'info') y el calendario de eventos 
+    Extrae los datos fundamentales (objeto 'info') y opcionalmente el calendario de eventos 
     (para buscar la próxima fecha de 'Earnings') de un ticker.
     
     Maneja excepciones devolviendo None para los datos faltantes, sin romper la ejecución.
     
     Args:
         ticker: Símbolo bursátil (ej. 'AAPL').
+        include_calendar: Si es False, omite la consulta de calendario/earnings.
         
     Returns:
         Dict con las claves 'info' y 'next_earnings_date'.
@@ -180,29 +181,30 @@ def get_ticker_fundamentals(ticker: str) -> Dict[str, Any]:
         except Exception as e:
             logger.warning(f"[{ticker}] No se pudo extraer 'info': {e}")
             
-        # 2. Extraer fecha del próximo reporte de Earnings
-        try:
-            calendar = ticker_obj.calendar
-            # Dependiendo de la versión de yfinance, el calendario puede venir en diferentes formatos
-            if isinstance(calendar, dict) and 'Earnings Date' in calendar:
-                dates = calendar['Earnings Date']
-                if isinstance(dates, list) and len(dates) > 0:
-                    result['next_earnings_date'] = dates[0]
-            elif isinstance(calendar, pd.DataFrame) and not calendar.empty:
-                if 'Earnings Date' in calendar.index:
-                    dates = calendar.loc['Earnings Date']
-                    if len(dates) > 0:
+        # 2. Extraer fecha del próximo reporte de Earnings (solo si se solicita)
+        if include_calendar:
+            try:
+                calendar = ticker_obj.calendar
+                # Dependiendo de la versión de yfinance, el calendario puede venir en diferentes formatos
+                if isinstance(calendar, dict) and 'Earnings Date' in calendar:
+                    dates = calendar['Earnings Date']
+                    if isinstance(dates, list) and len(dates) > 0:
                         result['next_earnings_date'] = dates[0]
-            else:
-                # Intento alternativo para versiones más recientes usando get_earnings_dates
-                try:
-                    earnings = ticker_obj.get_earnings_dates(limit=1)
-                    if earnings is not None and not earnings.empty:
-                        result['next_earnings_date'] = earnings.index[0]
-                except Exception:
-                    pass
-        except Exception as e:
-            logger.warning(f"[{ticker}] No se pudo extraer el calendario de earnings: {e}")
+                elif isinstance(calendar, pd.DataFrame) and not calendar.empty:
+                    if 'Earnings Date' in calendar.index:
+                        dates = calendar.loc['Earnings Date']
+                        if len(dates) > 0:
+                            result['next_earnings_date'] = dates[0]
+                else:
+                    # Intento alternativo para versiones más recientes usando get_earnings_dates
+                    try:
+                        earnings = ticker_obj.get_earnings_dates(limit=1)
+                        if earnings is not None and not earnings.empty:
+                            result['next_earnings_date'] = earnings.index[0]
+                    except Exception:
+                        pass
+            except Exception as e:
+                logger.warning(f"[{ticker}] No se pudo extraer el calendario de earnings: {e}")
             
     except Exception as e:
         logger.error(f"[{ticker}] Error general al procesar el Ticker: {e}")
@@ -210,7 +212,7 @@ def get_ticker_fundamentals(ticker: str) -> Dict[str, Any]:
     return result
 
 MAX_OPEN_POSITIONS_PER_STRATEGY = 5
-ENABLED_STRATEGIES = ["kotegawa", "turtle"]
+ENABLED_STRATEGIES = ["kotegawa", "turtle", "garp"]
 
 
 def normalize_kotegawa_candidates(raw_candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -273,13 +275,19 @@ def evaluate_open_trades(supabase_client: Optional[Client] = None) -> List[Dict[
 
         try:
             ticker_obj = yf.Ticker(ticker)
-            history_period = "3mo" if strategy == "turtle" else "1d"
+            if strategy == "turtle":
+                history_period = "3mo"
+            elif strategy == "garp":
+                history_period = "1y"
+            else:
+                history_period = "1d"
             data = ticker_obj.history(period=history_period)
             if data.empty:
                 continue
 
             low_today = float(data["Low"].to_numpy().flatten()[-1])
             high_today = float(data["High"].to_numpy().flatten()[-1])
+            close_today = float(data["Close"].to_numpy().flatten()[-1])
 
             entry_price = float(trade["entry_price"])
             stop_loss = float(trade["stop_loss"])
@@ -363,6 +371,90 @@ def evaluate_open_trades(supabase_client: Optional[Client] = None) -> List[Dict[
                                 f"[{ticker}] Piramidación Tortuga -> {units} unidades | "
                                 f"Avg Entry: ${entry_price} | Nuevo Stop: ${new_effective_stop}"
                             )
+
+            elif strategy == "garp":
+                active_stop = round(float(props.get("active_stop", stop_loss)), 2)
+                highest_high = round(float(props.get("highest_high", entry_price)), 2)
+                trailing_activated = bool(props.get("trailing_activated", False))
+                trailing_activation_pct = float(props.get("trailing_activation_pct", 15.0))
+                trailing_distance_pct = float(props.get("trailing_distance_pct", 10.0))
+                prev_consec_below = int(props.get("consecutive_below_sma200", 0))
+
+                # 1) Stop intradía primero (anti look-ahead: usa active_stop vigente antes de high_today)
+                if low_today <= active_stop:
+                    exit_price = round(active_stop, 2)
+                    exit_reason = "TRAILING_STOP" if trailing_activated else "SL"
+                else:
+                    close_series = pd.Series(data["Close"].to_numpy().flatten(), dtype=float)
+                    sma200_series = close_series.rolling(window=200).mean()
+
+                    has_two_sma200 = (
+                        len(close_series) >= 201
+                        and not pd.isna(sma200_series.iloc[-1])
+                        and not pd.isna(sma200_series.iloc[-2])
+                    )
+
+                    # 2) Salida estructural al cierre: 2 cierres consecutivos debajo de SMA 200
+                    if has_two_sma200:
+                        sma200_today = float(sma200_series.iloc[-1])
+                        sma200_prev = float(sma200_series.iloc[-2])
+                        close_prev = float(close_series.iloc[-2])
+                        if close_today < sma200_today and close_prev < sma200_prev:
+                            exit_reason = "SL"
+                            exit_price = round(close_today, 2)
+                            props["consecutive_below_sma200"] = 2
+                            props["exit_trigger"] = "sma200_break"
+                    else:
+                        logger.warning(
+                            f"[{ticker}][garp] Historia insuficiente ({len(close_series)} velas) "
+                            f"para evaluar salida estructural SMA 200; omitiendo check estructural."
+                        )
+
+                    # 3) Si sobrevive, ratchet de highest_high, trailing stop y consecutive_below_sma200
+                    if exit_reason is None:
+                        new_highest_high = round(max(highest_high, high_today), 2)
+                        new_trailing_activated = trailing_activated
+                        new_active_stop = active_stop
+
+                        activation_price = round(
+                            entry_price * (1.0 + (trailing_activation_pct / 100.0)), 2
+                        )
+                        if new_highest_high >= activation_price:
+                            new_trailing_activated = True
+
+                        if new_trailing_activated:
+                            candidate_stop = round(
+                                new_highest_high * (1.0 - (trailing_distance_pct / 100.0)), 2
+                            )
+                            new_active_stop = round(max(new_active_stop, candidate_stop), 2)
+
+                        if len(close_series) >= 200 and not pd.isna(sma200_series.iloc[-1]):
+                            new_consec_below = (
+                                1 if close_today < float(sma200_series.iloc[-1]) else 0
+                            )
+                        else:
+                            new_consec_below = prev_consec_below
+
+                        state_changed = (
+                            new_highest_high != highest_high
+                            or new_trailing_activated != trailing_activated
+                            or new_active_stop != active_stop
+                            or new_active_stop != round(stop_loss, 2)
+                            or new_consec_below != prev_consec_below
+                        )
+
+                        if state_changed:
+                            props.update({
+                                "highest_high": new_highest_high,
+                                "trailing_activated": new_trailing_activated,
+                                "active_stop": new_active_stop,
+                                "consecutive_below_sma200": new_consec_below,
+                            })
+                            open_update = sanitize_for_db({
+                                "stop_loss": new_active_stop,
+                                "strategy_props": props,
+                            })
+                            client.table("trades").update(open_update).eq("id", trade["id"]).execute()
 
             if exit_reason and exit_price is not None:
                 pnl_percent = round(((exit_price - entry_price) / entry_price) * 100, 2)
@@ -475,6 +567,27 @@ def append_new_trades(
                 "next_pyramid_price": round(entry_price + (0.5 * n_val), 2) if n_val > 0 else None,
                 "donchian_entry_high_at_entry": cand_props.get("donchian_entry_high"),
                 "turtle_system": "S2",
+            }
+        elif strategy == "garp" and entry_price is not None:
+            trailing_activation_pct = float(cand_props.get("trailing_activation_pct", 15.0))
+            trailing_distance_pct = float(cand_props.get("trailing_distance_pct", 10.0))
+            trade_props = {
+                "initial_stop": stop_loss,
+                "active_stop": stop_loss,
+                "highest_high": entry_price,
+                "trailing_activated": False,
+                "trailing_activation_price": round(
+                    entry_price * (1.0 + (trailing_activation_pct / 100.0)), 2
+                ),
+                "trailing_activation_pct": trailing_activation_pct,
+                "trailing_distance_pct": trailing_distance_pct,
+                "consecutive_below_sma200": 0,
+                "sma_200_at_entry": cand_props.get("sma_200"),
+                "pe_ratio": cand_props.get("pe_ratio"),
+                "pe_source": cand_props.get("pe_source"),
+                "roe_pct": cand_props.get("roe_pct"),
+                "debt_to_equity": cand_props.get("debt_to_equity"),
+                "revenue_growth_pct": cand_props.get("revenue_growth_pct"),
             }
         else:
             trade_props = {}
@@ -621,6 +734,7 @@ if __name__ == "__main__":
     from technical_analysis import process_technical_indicators, filter_base_technical
     from scoring_engine import apply_fundamental_filters_and_score
     from turtle_engine import run_turtle_strategy
+    from garp_engine import run_garp_strategy
 
     logger.info("Iniciando ejecución del pipeline diario Multi-Estrategia hacia Supabase...")
     supabase = get_supabase_client()
@@ -655,6 +769,8 @@ if __name__ == "__main__":
                             logger.warning("[kotegawa] Ningún ticker pasó el filtro base técnico.")
                 elif strategy_name == "turtle":
                     strategy_candidates = run_turtle_strategy(df_historico)
+                elif strategy_name == "garp":
+                    strategy_candidates = run_garp_strategy(df_historico)
 
                 if strategy_candidates:
                     print("\n" + "=" * 50)

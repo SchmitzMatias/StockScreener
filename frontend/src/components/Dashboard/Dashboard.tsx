@@ -204,7 +204,7 @@ export default function Dashboard({ activeStrategy }: DashboardProps) {
     const winTrades = closedTrades.filter(t => Number(t.pnl_percent) > 0).length;
     const winRate = totalTrades > 0 ? (winTrades / totalTrades) * 100 : 0;
     const totalPnl = closedTrades.reduce((sum, trade) => sum + (Number(trade.pnl_percent) || 0), 0);
-    const rrr = activeStrategy === 'turtle' ? '-' : '1 : 0.85';
+    const rrr = activeStrategy === 'kotegawa' ? '1 : 0.85' : '-';
 
     // Cálculos para el Footer de Real Portfolio (taken = true & status = 'CLOSED')
     const realTotalClosed = realTradeHistory.length;
