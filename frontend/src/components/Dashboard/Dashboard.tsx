@@ -13,7 +13,11 @@ import {
 import { TradeEntryForm } from './TradeEntryForm';
 import { CloseTradeModal } from './CloseTradeModal';
 import { PyramidTradeModal } from './PyramidTradeModal';
+import { readTodayCache, writeDailyCache } from '../../lib/dailyCache';
 import { supabase } from '../../lib/supabase';
+
+// Caché en memoria por sesión para trades (se invalida solo tras mutaciones o Actualizar manual)
+const tradesSessionCache = new Map<StrategyType, ClosedTrade[]>();
 
 interface WidgetPanelProps {
     title: string;
@@ -46,9 +50,11 @@ const WidgetPanel = ({
 
 interface DashboardProps {
     activeStrategy: StrategyType;
+    session: Session | null;
+    refreshNonce?: number;
 }
 
-export default function Dashboard({ activeStrategy }: DashboardProps) {
+export default function Dashboard({ activeStrategy, session, refreshNonce = 0 }: DashboardProps) {
     const [top5Data, setTop5Data] = useState<Top5Candidate[]>([]);
     const [mockTrades, setMockTrades] = useState<ClosedTrade[]>([]);
     const [realLivePositions, setRealLivePositions] = useState<LivePosition[]>([]);
@@ -56,13 +62,13 @@ export default function Dashboard({ activeStrategy }: DashboardProps) {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-    const [session, setSession] = useState<Session | null>(null);
     const [selectedCandidate, setSelectedCandidate] = useState<Top5Candidate | null>(null);
     const [closingTrade, setClosingTrade] = useState<LivePosition | null>(null);
     const [pyramidingTrade, setPyramidingTrade] = useState<LivePosition | null>(null);
     const [theoreticalTab, setTheoreticalTab] = useState<'CLOSED' | 'OPEN'>('CLOSED');
 
     const isMountedRef = useRef(true);
+    const userId = session?.user?.id ?? null;
 
     useEffect(() => {
         isMountedRef.current = true;
@@ -71,99 +77,122 @@ export default function Dashboard({ activeStrategy }: DashboardProps) {
         };
     }, []);
 
-    // Gestión de sesión de Operador Único en Supabase Auth
+    // Limpiar modales/selección si se cierra la sesión compartida
     useEffect(() => {
-        let active = true;
+        if (!userId) {
+            setSelectedCandidate(null);
+            setClosingTrade(null);
+            setPyramidingTrade(null);
+        }
+    }, [userId]);
 
-        supabase.auth.getSession().then(({ data }) => {
-            if (active) {
-                setSession(data.session ?? null);
-            }
-        });
+    const applyTradesState = useCallback((allTrades: ClosedTrade[]) => {
+        const theoretical = allTrades.filter(t => !t.taken);
+        const real = allTrades.filter(t => t.taken === true);
 
-        const { data: authListener } = supabase.auth.onAuthStateChange((_event, currentSession) => {
-            if (!active) return;
-            setSession(currentSession);
-            if (!currentSession) {
-                setSelectedCandidate(null);
-                setClosingTrade(null);
-                setPyramidingTrade(null);
-            }
-        });
-
-        return () => {
-            active = false;
-            authListener.subscription.unsubscribe();
-        };
+        setMockTrades(theoretical);
+        setRealLivePositions(
+            real.filter(
+                t => t.status === 'OPEN' || (!t.status && t.exit_reason == null)
+            ) as LivePosition[]
+        );
+        setRealTradeHistory(
+            real.filter(t => t.status === 'CLOSED' || t.exit_reason != null)
+        );
     }, []);
 
-    const fetchDashboardData = useCallback(async () => {
-        setIsLoading(true);
-        setErrorMsg(null);
+    const fetchDashboardData = useCallback(
+        async (options?: { forceMarket?: boolean; forceTrades?: boolean }) => {
+            const forceMarket = Boolean(options?.forceMarket);
+            const forceTrades = Boolean(options?.forceTrades);
 
-        try {
-            const [candidatesRes, tradesRes] = await Promise.all([
-                supabase
-                    .from('screener_candidates')
-                    .select('*')
-                    .eq('strategy', activeStrategy)
-                    .order('created_at', { ascending: false })
-                    .order('score', { ascending: false })
-                    .limit(50),
-                supabase
-                    .from('trades')
-                    .select('*')
-                    .eq('strategy', activeStrategy)
-                    .order('entry_date', { ascending: false }),
-            ]);
+            const candidatesCacheKey = `equities_candidates_${activeStrategy}`;
+            const cachedCandidates = !forceMarket
+                ? readTodayCache<Top5Candidate[]>(candidatesCacheKey)
+                : null;
+            const cachedTrades = !forceTrades ? tradesSessionCache.get(activeStrategy) ?? null : null;
 
-            if (candidatesRes.error) {
-                throw new Error(`screener_candidates: ${candidatesRes.error.message}`);
-            }
-            if (tradesRes.error) {
-                throw new Error(`trades: ${tradesRes.error.message}`);
-            }
-
-            if (!isMountedRef.current) return;
-
-            // 1. Filtrar los candidatos de la fecha más reciente
-            const allCandidates = (candidatesRes.data || []) as Top5Candidate[];
-            if (allCandidates.length > 0) {
-                const latestDate = allCandidates[0].created_at;
-                const latestCandidates = allCandidates
-                    .filter(c => c.created_at === latestDate)
-                    .sort((a, b) => Number(b.score) - Number(a.score));
-                setTop5Data(latestCandidates);
-            } else {
-                setTop5Data([]);
-            }
-
-            // 2. Segregar trades por el flag booleano 'taken'
-            const allTrades = (tradesRes.data || []) as ClosedTrade[];
-            const theoretical = allTrades.filter(t => !t.taken);
-            const real = allTrades.filter(t => t.taken === true);
-
-            setMockTrades(theoretical);
-
-            setRealLivePositions(
-                real.filter(
-                    t => t.status === 'OPEN' || (!t.status && t.exit_reason == null)
-                ) as LivePosition[]
-            );
-            setRealTradeHistory(
-                real.filter(t => t.status === 'CLOSED' || t.exit_reason != null)
-            );
-        } catch (err: any) {
-            console.error('[Dashboard] Error cargando datos de Supabase:', err);
-            if (isMountedRef.current) {
-                setErrorMsg(err?.message || 'Error al conectar con Supabase');
-            }
-        } finally {
-            if (isMountedRef.current) {
+            if (cachedCandidates && cachedTrades) {
+                setTop5Data(cachedCandidates);
+                applyTradesState(cachedTrades);
+                setErrorMsg(null);
                 setIsLoading(false);
+                return;
             }
-        }
-    }, [activeStrategy]);
+
+            setIsLoading(true);
+            setErrorMsg(null);
+
+            try {
+                const [candidatesRes, tradesRes] = await Promise.all([
+                    cachedCandidates
+                        ? Promise.resolve({ data: cachedCandidates, error: null, fromCache: true })
+                        : supabase
+                              .from('screener_candidates')
+                              .select('*')
+                              .eq('strategy', activeStrategy)
+                              .order('created_at', { ascending: false })
+                              .order('score', { ascending: false })
+                              .limit(50)
+                              .then(res => ({ ...res, fromCache: false })),
+                    cachedTrades
+                        ? Promise.resolve({ data: cachedTrades, error: null, fromCache: true })
+                        : supabase
+                              .from('trades')
+                              .select('*')
+                              .eq('strategy', activeStrategy)
+                              .order('entry_date', { ascending: false })
+                              .then(res => ({ ...res, fromCache: false })),
+                ]);
+
+                if (candidatesRes.error) {
+                    throw new Error(`screener_candidates: ${candidatesRes.error.message}`);
+                }
+                if (tradesRes.error) {
+                    throw new Error(`trades: ${tradesRes.error.message}`);
+                }
+
+                if (!isMountedRef.current) return;
+
+                if (candidatesRes.fromCache) {
+                    setTop5Data(cachedCandidates!);
+                } else {
+                    const allCandidates = (candidatesRes.data || []) as Top5Candidate[];
+                    let latestCandidates: Top5Candidate[] = [];
+                    let latestDate: string | null = null;
+                    if (allCandidates.length > 0) {
+                        latestDate = allCandidates[0].created_at;
+                        latestCandidates = allCandidates
+                            .filter(c => c.created_at === latestDate)
+                            .sort((a, b) => Number(b.score) - Number(a.score));
+                    }
+                    setTop5Data(latestCandidates);
+                    writeDailyCache(candidatesCacheKey, latestCandidates, latestDate);
+                }
+
+                const allTrades = (tradesRes.data || []) as ClosedTrade[];
+                if (!tradesRes.fromCache) {
+                    tradesSessionCache.set(activeStrategy, allTrades);
+                }
+                applyTradesState(allTrades);
+            } catch (err: any) {
+                console.error('[Dashboard] Error cargando datos de Supabase:', err);
+                if (isMountedRef.current) {
+                    setErrorMsg(err?.message || 'Error al conectar con Supabase');
+                }
+            } finally {
+                if (isMountedRef.current) {
+                    setIsLoading(false);
+                }
+            }
+        },
+        [activeStrategy, applyTradesState]
+    );
+
+    const refetchTradesAfterMutation = useCallback(() => {
+        tradesSessionCache.delete(activeStrategy);
+        fetchDashboardData({ forceTrades: true });
+    }, [activeStrategy, fetchDashboardData]);
 
     useEffect(() => {
         setSelectedCandidate(null);
@@ -172,8 +201,14 @@ export default function Dashboard({ activeStrategy }: DashboardProps) {
     }, [activeStrategy]);
 
     useEffect(() => {
-        fetchDashboardData();
-    }, [fetchDashboardData]);
+        if (refreshNonce > 0) {
+            tradesSessionCache.clear();
+        }
+        fetchDashboardData({
+            forceMarket: refreshNonce > 0,
+            forceTrades: refreshNonce > 0,
+        });
+    }, [fetchDashboardData, refreshNonce]);
 
     // Procesar Backtest (Theoretical Trades: taken = false)
     const closedTrades = mockTrades.filter(
@@ -261,7 +296,7 @@ export default function Dashboard({ activeStrategy }: DashboardProps) {
                             selectedCandidate={selectedCandidate}
                             isAuthenticated={isAuthenticated}
                             userEmail={session?.user?.email}
-                            onTradeCreated={fetchDashboardData}
+                            onTradeCreated={refetchTradesAfterMutation}
                             onClearSelectedCandidate={() => setSelectedCandidate(null)}
                         />
                     </WidgetPanel>
@@ -371,13 +406,13 @@ export default function Dashboard({ activeStrategy }: DashboardProps) {
             <CloseTradeModal
                 trade={closingTrade}
                 onClose={() => setClosingTrade(null)}
-                onTradeClosed={fetchDashboardData}
+                onTradeClosed={refetchTradesAfterMutation}
             />
 
             <PyramidTradeModal
                 trade={pyramidingTrade}
                 onClose={() => setPyramidingTrade(null)}
-                onTradePyramided={fetchDashboardData}
+                onTradePyramided={refetchTradesAfterMutation}
             />
         </div>
     );

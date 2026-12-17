@@ -1,14 +1,22 @@
 /// <reference types="vite/client" />
 import React, { ReactNode, useEffect, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 import clockImg from '../assets/clock.png';
 import SparkLine from './SparkLine';
+import { readTodayCache, writeDailyCache } from '../lib/dailyCache';
 import { supabase } from '../lib/supabase';
 import { StrategyType } from './Dashboard/DashboardTables';
+import type { FixedIncomeHeaderStats, ModuleType } from './FixedIncome/types';
 
 interface HeaderProps {
+    activeModule: ModuleType;
+    onModuleChange: (mod: ModuleType) => void;
     activeStrategy: StrategyType;
     onStrategyChange: (strategy: StrategyType) => void;
+    fixedIncomeStats?: FixedIncomeHeaderStats;
+    refreshNonce?: number;
+    onManualRefresh?: () => void;
 }
 
 interface MetricCardProps {
@@ -75,7 +83,15 @@ const MetricCard = ({
     );
 };
 
-export default function Header({ activeStrategy, onStrategyChange }: HeaderProps) {
+export default function Header({
+    activeModule,
+    onModuleChange,
+    activeStrategy,
+    onStrategyChange,
+    fixedIncomeStats,
+    refreshNonce = 0,
+    onManualRefresh,
+}: HeaderProps) {
     const [metaData, setMetaData] = useState<MarketMetadata | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -83,6 +99,17 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
         let isMounted = true;
 
         async function fetchMetadata() {
+            if (refreshNonce === 0) {
+                const cached = readTodayCache<MarketMetadata>('market_metadata');
+                if (cached) {
+                    if (isMounted) {
+                        setMetaData(cached);
+                        setIsLoading(false);
+                    }
+                    return;
+                }
+            }
+
             setIsLoading(true);
             try {
                 const { data, error } = await supabase
@@ -95,7 +122,9 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
                 if (error) {
                     console.error('[Header] Error al consultar market_metadata:', error.message);
                 } else if (isMounted && data) {
-                    setMetaData(data as MarketMetadata);
+                    const typed = data as MarketMetadata;
+                    setMetaData(typed);
+                    writeDailyCache('market_metadata', typed, typed.last_run ?? null);
                 }
             } catch (err) {
                 console.error('[Header] Excepción inesperada consultando market_metadata:', err);
@@ -108,7 +137,7 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
         return () => {
             isMounted = false;
         };
-    }, []);
+    }, [refreshNonce]);
 
     const parseSpyHistory = (raw?: number[] | string | null): number[] => {
         let parsed: unknown = raw;
@@ -186,54 +215,179 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
                     <div className='hidden lg:block min-w-0'>
                         <h1 className='text-base xl:text-lg 2xl:text-2xl font-bold leading-tight whitespace-nowrap'>Stock Screener</h1>
                         <p className='hidden xl:block text-[11px] 2xl:text-sm text-slate-400 leading-tight truncate'>
-                            {activeStrategy === 'turtle'
-                                ? 'Trend Following (Turtle)'
-                                : activeStrategy === 'garp'
-                                  ? 'GARP + Pullback'
-                                  : 'Mean Reversion (Kotegawa)'}
+                            {activeModule === 'fixed_income'
+                                ? 'Renta Fija (ONs Argentinas)'
+                                : activeStrategy === 'turtle'
+                                  ? 'Trend Following (Turtle)'
+                                  : activeStrategy === 'garp'
+                                    ? 'GARP + Pullback'
+                                    : 'Mean Reversion (Kotegawa)'}
                         </p>
                     </div>
+                    {/* Selector principal de módulo: Renta Variable | Renta Fija */}
                     <div
-                        className="inline-flex flex-wrap items-center gap-0.5 rounded-md bg-slate-900/80 border border-slate-700/80 p-0.5 w-fit max-w-full"
+                        className="inline-flex items-center gap-0.5 rounded-md bg-slate-950/80 border border-slate-700/80 p-0.5 w-fit max-w-full"
                         role="group"
-                        aria-label="Selector de estrategia"
+                        aria-label="Selector de módulo"
                     >
                         <button
                             type="button"
-                            onClick={() => onStrategyChange('kotegawa')}
+                            onClick={() => onModuleChange('equities')}
                             className={`px-1.5 py-0.5 xl:px-2 text-[10px] xl:text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
-                                activeStrategy === 'kotegawa'
-                                    ? 'bg-accent/20 text-accent border border-accent/40'
+                                activeModule === 'equities'
+                                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                     : 'text-slate-400 hover:text-slate-200 border border-transparent'
                             }`}
                         >
-                            Kotegawa
+                            Renta Variable
                         </button>
                         <button
                             type="button"
-                            onClick={() => onStrategyChange('turtle')}
+                            onClick={() => onModuleChange('fixed_income')}
                             className={`px-1.5 py-0.5 xl:px-2 text-[10px] xl:text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
-                                activeStrategy === 'turtle'
-                                    ? 'bg-accent/20 text-accent border border-accent/40'
+                                activeModule === 'fixed_income'
+                                    ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
                                     : 'text-slate-400 hover:text-slate-200 border border-transparent'
                             }`}
                         >
-                            Turtle
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => onStrategyChange('garp')}
-                            className={`px-1.5 py-0.5 xl:px-2 text-[10px] xl:text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
-                                activeStrategy === 'garp'
-                                    ? 'bg-accent/20 text-accent border border-accent/40'
-                                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                            }`}
-                        >
-                            GARP
+                            Renta Fija
                         </button>
                     </div>
+
+                    {activeModule === 'equities' && (
+                        <div
+                            className="inline-flex flex-wrap items-center gap-0.5 rounded-md bg-slate-900/80 border border-slate-700/80 p-0.5 w-fit max-w-full"
+                            role="group"
+                            aria-label="Selector de estrategia"
+                        >
+                            <button
+                                type="button"
+                                onClick={() => onStrategyChange('kotegawa')}
+                                className={`px-1.5 py-0.5 xl:px-2 text-[10px] xl:text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
+                                    activeStrategy === 'kotegawa'
+                                        ? 'bg-accent/20 text-accent border border-accent/40'
+                                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                                }`}
+                            >
+                                Kotegawa
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => onStrategyChange('turtle')}
+                                className={`px-1.5 py-0.5 xl:px-2 text-[10px] xl:text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
+                                    activeStrategy === 'turtle'
+                                        ? 'bg-accent/20 text-accent border border-accent/40'
+                                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                                }`}
+                            >
+                                Turtle
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => onStrategyChange('garp')}
+                                className={`px-1.5 py-0.5 xl:px-2 text-[10px] xl:text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
+                                    activeStrategy === 'garp'
+                                        ? 'bg-accent/20 text-accent border border-accent/40'
+                                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                                }`}
+                            >
+                                GARP
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
+
+            {activeModule === 'fixed_income' ? (
+                <>
+                    {/* FI Card 2: Dólar MEP (AL30) */}
+                    <MetricCard
+                        className="hidden lg:flex"
+                        title="Dólar MEP (AL30)"
+                        value={
+                            fixedIncomeStats?.mepRef != null
+                                ? `$${fixedIncomeStats.mepRef.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                                : fixedIncomeStats?.isLoading
+                                  ? '...'
+                                  : '-'
+                        }
+                        subText="Referencia Data912"
+                    />
+
+                    {/* FI Card 3: TIR Promedio Radar */}
+                    <MetricCard
+                        title="TIR Prom. Radar"
+                        value={
+                            fixedIncomeStats?.avgTir != null
+                                ? `${fixedIncomeStats.avgTir.toFixed(2)}%`
+                                : fixedIncomeStats?.isLoading
+                                  ? '...'
+                                  : '-'
+                        }
+                        subText="Rendimiento anual USD"
+                    >
+                        <span className="px-2 py-0.5 text-xs font-semibold rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            BYMA T+1
+                        </span>
+                    </MetricCard>
+
+                    {/* FI Card 4: Cartera ONs USD */}
+                    <MetricCard
+                        className="hidden md:flex"
+                        title="Cartera ONs (USD)"
+                        value={
+                            !fixedIncomeStats?.isAuthenticated
+                                ? 'Bloqueado'
+                                : fixedIncomeStats.portfolioUsd != null
+                                  ? `US$ ${fixedIncomeStats.portfolioUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                                  : 'US$ 0.00'
+                        }
+                        subText={
+                            !fixedIncomeStats?.isAuthenticated
+                                ? 'Iniciá sesión para ver'
+                                : `${fixedIncomeStats.openPositionsCount} posición(es) abierta(s)`
+                        }
+                    />
+
+                    {/* FI Card 5: Última Corrida ONs */}
+                    <MetricCard
+                        title={
+                            <div className="flex items-center gap-2">
+                                <span className="hidden xl:inline">Última Corrida ONs</span>
+                                {onManualRefresh && (
+                                    <button
+                                        type="button"
+                                        onClick={onManualRefresh}
+                                        title="Invalidar caché local y actualizar datos desde Supabase"
+                                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
+                                    >
+                                        <RefreshCw className={`w-2.5 h-2.5 ${fixedIncomeStats?.isLoading ? 'animate-spin' : ''}`} />
+                                        Actualizar
+                                    </button>
+                                )}
+                            </div>
+                        }
+                        value={
+                            fixedIncomeStats?.latestDate
+                                ? fixedIncomeStats.latestDate
+                                : fixedIncomeStats?.isLoading
+                                  ? 'Cargando...'
+                                  : 'Sin datos'
+                        }
+                        subText="Snapshot Data912"
+                        subTextClassName="hidden 2xl:block"
+                    >
+                        <div className='hidden xl:flex xl:w-12 xl:h-12 2xl:w-20 2xl:h-20 shrink-0'>
+                            <img
+                                src={clockImg}
+                                alt="cronClock"
+                                className="w-full h-full object-contain"
+                            />
+                        </div>
+                    </MetricCard>
+                </>
+            ) : (
+                <>
 
             {/* Card 2 */}
             <MetricCard
@@ -309,7 +463,22 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
 
             {/* Card 5 */}
             <MetricCard
-                title={<span className="hidden xl:inline">Cronjob</span>}
+                title={
+                    <div className="flex items-center gap-2">
+                        <span className="hidden xl:inline">Cronjob</span>
+                        {onManualRefresh && (
+                            <button
+                                type="button"
+                                onClick={onManualRefresh}
+                                title="Invalidar caché local y actualizar datos desde Supabase"
+                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
+                            >
+                                <RefreshCw className={`w-2.5 h-2.5 ${isLoading ? 'animate-spin' : ''}`} />
+                                Actualizar
+                            </button>
+                        )}
+                    </div>
+                }
                 value={
                     <>
                         <span className="2xl:hidden">
@@ -329,6 +498,8 @@ export default function Header({ activeStrategy, onStrategyChange }: HeaderProps
                     />
                 </div>
             </MetricCard>
+                </>
+            )}
         </header>
     );
 }
