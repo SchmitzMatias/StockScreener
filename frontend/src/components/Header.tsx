@@ -1,6 +1,5 @@
 /// <reference types="vite/client" />
 import React, { ReactNode, useEffect, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 import clockImg from '../assets/clock.png';
 import SparkLine from './SparkLine';
@@ -15,8 +14,6 @@ interface HeaderProps {
     activeStrategy: StrategyType;
     onStrategyChange: (strategy: StrategyType) => void;
     fixedIncomeStats?: FixedIncomeHeaderStats;
-    refreshNonce?: number;
-    onManualRefresh?: () => void;
 }
 
 interface MetricCardProps {
@@ -24,6 +21,7 @@ interface MetricCardProps {
     value: ReactNode;
     subText: string;
     invertColors?: boolean;
+    noWrap?: boolean;
     children?: ReactNode;
     className?: string;
     subTextClassName?: string;
@@ -46,6 +44,7 @@ const MetricCard = ({
     value,
     subText,
     invertColors,
+    noWrap,
     children,
     className,
     subTextClassName
@@ -62,7 +61,11 @@ const MetricCard = ({
     };
 
     return (
-        <div className={`bg-panel border border-slate-800 rounded-lg flex flex-wrap justify-around items-center gap-1.5 2xl:gap-2 p-2 2xl:p-3 shadow-sm ${className || ''}`}>
+        <div
+            className={`bg-panel border border-slate-800 rounded-lg flex ${
+                noWrap ? 'flex-nowrap justify-between' : 'flex-wrap justify-around'
+            } items-center gap-1.5 2xl:gap-2 p-2 2xl:p-3 shadow-sm ${className || ''}`}
+        >
             <div className='min-w-0'>
                 {title && (
                     <span className='block text-xs xl:text-sm 2xl:text-xl text-slate-300 leading-tight'>
@@ -89,8 +92,6 @@ export default function Header({
     activeStrategy,
     onStrategyChange,
     fixedIncomeStats,
-    refreshNonce = 0,
-    onManualRefresh,
 }: HeaderProps) {
     const [metaData, setMetaData] = useState<MarketMetadata | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -99,15 +100,13 @@ export default function Header({
         let isMounted = true;
 
         async function fetchMetadata() {
-            if (refreshNonce === 0) {
-                const cached = readTodayCache<MarketMetadata>('market_metadata');
-                if (cached) {
-                    if (isMounted) {
-                        setMetaData(cached);
-                        setIsLoading(false);
-                    }
-                    return;
+            const cached = readTodayCache<MarketMetadata>('market_metadata');
+            if (cached) {
+                if (isMounted) {
+                    setMetaData(cached);
+                    setIsLoading(false);
                 }
+                return;
             }
 
             setIsLoading(true);
@@ -137,7 +136,7 @@ export default function Header({
         return () => {
             isMounted = false;
         };
-    }, [refreshNonce]);
+    }, []);
 
     const parseSpyHistory = (raw?: number[] | string | null): number[] => {
         let parsed: unknown = raw;
@@ -351,22 +350,8 @@ export default function Header({
 
                     {/* FI Card 5: Última Corrida ONs */}
                     <MetricCard
-                        title={
-                            <div className="flex items-center gap-2">
-                                <span className="hidden xl:inline">Última Corrida ONs</span>
-                                {onManualRefresh && (
-                                    <button
-                                        type="button"
-                                        onClick={onManualRefresh}
-                                        title="Invalidar caché local y actualizar datos desde Supabase"
-                                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
-                                    >
-                                        <RefreshCw className={`w-2.5 h-2.5 ${fixedIncomeStats?.isLoading ? 'animate-spin' : ''}`} />
-                                        Actualizar
-                                    </button>
-                                )}
-                            </div>
-                        }
+                        noWrap
+                        title={<span className="hidden xl:inline whitespace-nowrap">Última Corrida</span>}
                         value={
                             fixedIncomeStats?.latestDate
                                 ? fixedIncomeStats.latestDate
@@ -463,22 +448,8 @@ export default function Header({
 
             {/* Card 5 */}
             <MetricCard
-                title={
-                    <div className="flex items-center gap-2">
-                        <span className="hidden xl:inline">Cronjob</span>
-                        {onManualRefresh && (
-                            <button
-                                type="button"
-                                onClick={onManualRefresh}
-                                title="Invalidar caché local y actualizar datos desde Supabase"
-                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
-                            >
-                                <RefreshCw className={`w-2.5 h-2.5 ${isLoading ? 'animate-spin' : ''}`} />
-                                Actualizar
-                            </button>
-                        )}
-                    </div>
-                }
+                noWrap
+                title={<span className="hidden xl:inline">Cronjob</span>}
                 value={
                     <>
                         <span className="2xl:hidden">

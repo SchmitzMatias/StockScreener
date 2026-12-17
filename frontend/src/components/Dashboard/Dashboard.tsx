@@ -51,10 +51,9 @@ const WidgetPanel = ({
 interface DashboardProps {
     activeStrategy: StrategyType;
     session: Session | null;
-    refreshNonce?: number;
 }
 
-export default function Dashboard({ activeStrategy, session, refreshNonce = 0 }: DashboardProps) {
+export default function Dashboard({ activeStrategy, session }: DashboardProps) {
     const [top5Data, setTop5Data] = useState<Top5Candidate[]>([]);
     const [mockTrades, setMockTrades] = useState<ClosedTrade[]>([]);
     const [realLivePositions, setRealLivePositions] = useState<LivePosition[]>([]);
@@ -201,14 +200,8 @@ export default function Dashboard({ activeStrategy, session, refreshNonce = 0 }:
     }, [activeStrategy]);
 
     useEffect(() => {
-        if (refreshNonce > 0) {
-            tradesSessionCache.clear();
-        }
-        fetchDashboardData({
-            forceMarket: refreshNonce > 0,
-            forceTrades: refreshNonce > 0,
-        });
-    }, [fetchDashboardData, refreshNonce]);
+        fetchDashboardData();
+    }, [fetchDashboardData]);
 
     // Procesar Backtest (Theoretical Trades: taken = false)
     const closedTrades = mockTrades.filter(

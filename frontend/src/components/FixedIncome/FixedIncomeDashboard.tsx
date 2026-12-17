@@ -54,13 +54,11 @@ const PanelCard = ({ title, subtitle, icon, children, className = '' }: PanelCar
 
 interface FixedIncomeDashboardProps {
     session: Session | null;
-    refreshNonce?: number;
     onHeaderStatsChange?: (stats: FixedIncomeHeaderStats) => void;
 }
 
 export default function FixedIncomeDashboard({
     session,
-    refreshNonce = 0,
     onHeaderStatsChange,
 }: FixedIncomeDashboardProps) {
     const [catalog, setCatalog] = useState<OnCatalogItem[]>([]);
@@ -223,15 +221,12 @@ export default function FixedIncomeDashboard({
     );
 
     useEffect(() => {
-        fetchMarketData(refreshNonce > 0);
-    }, [fetchMarketData, refreshNonce]);
+        fetchMarketData();
+    }, [fetchMarketData]);
 
     useEffect(() => {
-        if (refreshNonce > 0) {
-            positionsSessionCache.clear();
-        }
-        fetchPositions(refreshNonce > 0);
-    }, [fetchPositions, refreshNonce]);
+        fetchPositions();
+    }, [fetchPositions]);
 
     const handlePositionsMutated = useCallback(() => {
         if (userId) positionsSessionCache.delete(userId);
