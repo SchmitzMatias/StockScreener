@@ -28,12 +28,22 @@ jobs:
           pip install -r requirements.txt
 
       - name: ⚙️ Ejecutar el motor de Spy
+        continue-on-error: true
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           cd backend
           python data_loader.py
+
+      - name: 💰 Ejecutar motor de Renta Fija (ONs)
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          cd backend
+          python -m fixed_income.on_loader
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
