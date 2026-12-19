@@ -14,6 +14,7 @@ import type {
     FixedIncomeHeaderStats,
     OnCatalogItem,
     OnPosition,
+    OnRadarFilterSummary,
     OnRadarRow,
     OnSnapshot,
 } from './types';
@@ -24,7 +25,7 @@ interface FiMarketCachePayload {
     latestDate: string | null;
 }
 
-const FI_MARKET_CACHE_KEY = 'fi_market';
+const FI_MARKET_CACHE_KEY = 'fi_market_v2';
 
 // Caché en memoria por sesión para on_positions (se invalida solo en mutaciones, logout o Actualizar manual)
 const positionsSessionCache = new Map<string, OnPosition[]>();
@@ -70,6 +71,22 @@ export default function FixedIncomeDashboard({
 
     const [quickAddBond, setQuickAddBond] = useState<OnRadarRow | null>(null);
     const [closingPosition, setClosingPosition] = useState<OnPosition | null>(null);
+    const [filterSummary, setFilterSummary] = useState<OnRadarFilterSummary | null>(null);
+
+    const handleFilterSummaryChange = useCallback((next: OnRadarFilterSummary) => {
+        setFilterSummary((prev) => {
+            if (
+                prev &&
+                prev.avgTir === next.avgTir &&
+                prev.filteredCount === next.filteredCount &&
+                prev.totalCount === next.totalCount &&
+                prev.isFiltered === next.isFiltered
+            ) {
+                return prev;
+            }
+            return next;
+        });
+    }, []);
 
     const isMountedRef = useRef(true);
     // Primitivo estable: evita re-fetches cuando Supabase emite TOKEN_REFRESHED / foco de ventana
@@ -248,6 +265,10 @@ export default function FixedIncomeDashboard({
         }
         return catalog.map((cat) => {
             const snap = snapByTicker[cat.ticker_d];
+            const cashflows = Array.isArray(cat.cashflows) ? cat.cashflows : [];
+            const amortPayments = cashflows.filter((cf) => Number(cf.amortization) > 0);
+            const amortization_type: 'BULLET' | 'AMORTIZING' =
+                amortPayments.length <= 1 ? 'BULLET' : 'AMORTIZING';
             return {
                 ticker_d: cat.ticker_d,
                 ticker_o: cat.ticker_o,
@@ -258,7 +279,8 @@ export default function FixedIncomeDashboard({
                 maturity_date: cat.maturity_date,
                 coupon_rate: Number(cat.coupon_rate),
                 coupon_frequency: cat.coupon_frequency || 'SEMIANNUAL',
-                cashflows: Array.isArray(cat.cashflows) ? cat.cashflows : [],
+                amortization_type,
+                cashflows,
                 snapshot_date: snap?.date ?? null,
                 price_usd: snap?.price_usd != null ? Number(snap.price_usd) : null,
                 price_ars: snap?.price_ars != null ? Number(snap.price_ars) : null,
@@ -296,13 +318,15 @@ export default function FixedIncomeDashboard({
         if (!onHeaderStatsChange) return;
 
         const firstMep = radarRows.find((r) => r.mep_ref != null)?.mep_ref ?? null;
-        const validTirs = radarRows
+        const fallbackValidTirs = radarRows
             .map((r) => r.tir)
-            .filter((t): t is number => t != null && Number.isFinite(t));
-        const avgTir =
-            validTirs.length > 0
-                ? validTirs.reduce((sum, v) => sum + v, 0) / validTirs.length
+            .filter((t): t is number => t != null && Number.isFinite(t) && t > 0 && t <= 40);
+        const fallbackAvgTir =
+            fallbackValidTirs.length > 0
+                ? fallbackValidTirs.reduce((sum, v) => sum + v, 0) / fallbackValidTirs.length
                 : null;
+
+        const avgTir = filterSummary ? filterSummary.avgTir : fallbackAvgTir;
 
         let portfolioUsd: number | null = null;
         if (isAuthenticated) {
@@ -321,11 +345,15 @@ export default function FixedIncomeDashboard({
             latestDate,
             isAuthenticated,
             isLoading,
+            isFiltered: filterSummary?.isFiltered ?? false,
+            filteredCount: filterSummary?.filteredCount ?? radarRows.length,
+            totalCount: filterSummary?.totalCount ?? radarRows.length,
         });
     }, [
         onHeaderStatsChange,
         radarRows,
         radarByTicker,
+        filterSummary,
         openPositions,
         latestDate,
         isAuthenticated,
@@ -368,6 +396,7 @@ export default function FixedIncomeDashboard({
                             isLoading={isLoading}
                             isAuthenticated={isAuthenticated}
                             onQuickAdd={isAuthenticated ? (row) => setQuickAddBond(row) : undefined}
+                            onFilterSummaryChange={handleFilterSummaryChange}
                         />
                     </PanelCard>
                 </div>

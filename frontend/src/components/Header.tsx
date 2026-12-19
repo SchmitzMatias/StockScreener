@@ -197,7 +197,7 @@ export default function Header({
         return [raw, ''];
     };
 
-    const [cronDate, cronTime] = formatLastRun(metaData?.last_run || metaData?.updated_at);
+    const [cronDate] = formatLastRun(metaData?.last_run || metaData?.updated_at);
 
     return (
         <header className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 2xl:gap-3 mb-2 2xl:mb-3 shrink-0">
@@ -310,7 +310,7 @@ export default function Header({
                                   ? '...'
                                   : '-'
                         }
-                        subText="Referencia Data912"
+                        subText=""
                     />
 
                     {/* FI Card 3: TIR Promedio Radar */}
@@ -323,7 +323,13 @@ export default function Header({
                                   ? '...'
                                   : '-'
                         }
-                        subText="Rendimiento anual USD"
+                        subText={
+                            fixedIncomeStats?.isFiltered &&
+                            fixedIncomeStats.filteredCount != null &&
+                            fixedIncomeStats.totalCount != null
+                                ? `Selección filtrada (${fixedIncomeStats.filteredCount} de ${fixedIncomeStats.totalCount} ONs)`
+                                : 'Rendimiento anual USD'
+                        }
                     >
                         <span className="px-2 py-0.5 text-xs font-semibold rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                             BYMA T+1
@@ -348,10 +354,10 @@ export default function Header({
                         }
                     />
 
-                    {/* FI Card 5: Última Corrida ONs */}
+                    {/* FI Card 5: Última Ejecución ONs */}
                     <MetricCard
                         noWrap
-                        title={<span className="hidden xl:inline whitespace-nowrap">Última Corrida</span>}
+                        title={<span className="hidden xl:inline whitespace-nowrap">Última Ejecución</span>}
                         value={
                             fixedIncomeStats?.latestDate
                                 ? fixedIncomeStats.latestDate
@@ -359,10 +365,9 @@ export default function Header({
                                   ? 'Cargando...'
                                   : 'Sin datos'
                         }
-                        subText="Snapshot Data912"
-                        subTextClassName="hidden 2xl:block"
+                        subText=""
                     >
-                        <div className='hidden xl:flex xl:w-12 xl:h-12 2xl:w-20 2xl:h-20 shrink-0'>
+                        <div className='hidden xl:flex xl:w-24 xl:h-24 2xl:w-36 2xl:h-36 -my-2 2xl:-my-3 shrink-0'>
                             <img
                                 src={clockImg}
                                 alt="cronClock"
@@ -449,19 +454,11 @@ export default function Header({
             {/* Card 5 */}
             <MetricCard
                 noWrap
-                title={<span className="hidden xl:inline">Cronjob</span>}
-                value={
-                    <>
-                        <span className="2xl:hidden">
-                            {cronTime ? `${cronDate} ${cronTime}` : cronDate}
-                        </span>
-                        <span className="hidden 2xl:inline">{cronDate}</span>
-                    </>
-                }
-                subText={cronTime}
-                subTextClassName="hidden 2xl:block"
+                title={<span className="hidden xl:inline whitespace-nowrap">Última Ejecución</span>}
+                value={cronDate}
+                subText=""
             >
-                <div className='hidden xl:flex xl:w-12 xl:h-12 2xl:w-20 2xl:h-20 shrink-0'>
+                <div className='hidden xl:flex xl:w-24 xl:h-24 2xl:w-36 2xl:h-36 -my-2 2xl:-my-3 shrink-0'>
                     <img
                         src={clockImg}
                         alt="cronClock"

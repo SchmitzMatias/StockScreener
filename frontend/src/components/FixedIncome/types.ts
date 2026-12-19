@@ -51,6 +51,7 @@ export interface OnRadarRow {
     maturity_date: string;
     coupon_rate: number;
     coupon_frequency: string;
+    amortization_type: 'BULLET' | 'AMORTIZING';
     cashflows: OnCashflow[];
     snapshot_date: string | null;
     price_usd: number | null;
@@ -85,6 +86,13 @@ export interface OnPosition {
     updated_at?: string;
 }
 
+export interface OnRadarFilterSummary {
+    avgTir: number | null;
+    filteredCount: number;
+    totalCount: number;
+    isFiltered: boolean;
+}
+
 export interface FixedIncomeHeaderStats {
     mepRef: number | null;
     avgTir: number | null;
@@ -93,4 +101,7 @@ export interface FixedIncomeHeaderStats {
     latestDate: string | null;
     isAuthenticated: boolean;
     isLoading: boolean;
+    isFiltered?: boolean;
+    filteredCount?: number;
+    totalCount?: number;
 }

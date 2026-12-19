@@ -1,17 +1,36 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUp, ArrowUpDown, Info, Plus, Search, X } from 'lucide-react';
-import type { OnRadarRow } from './types';
+import {
+    ArrowDown,
+    ArrowUp,
+    ArrowUpDown,
+    Info,
+    Plus,
+    RotateCcw,
+    Search,
+    SlidersHorizontal,
+    X,
+} from 'lucide-react';
+import type { OnRadarFilterSummary, OnRadarRow } from './types';
 
 type SortKey = 'tir' | 'parity' | 'modified_duration' | 'volume' | 'next_payment_date' | 'ticker_d';
 type LawFilter = 'ALL' | 'NY' | 'ARG';
+type AmortFilter = 'ALL' | 'BULLET' | 'AMORTIZING';
 
 interface OnRadarTableProps {
     rows: OnRadarRow[];
     isLoading: boolean;
     isAuthenticated: boolean;
     onQuickAdd?: (row: OnRadarRow) => void;
+    onFilterSummaryChange?: (summary: OnRadarFilterSummary) => void;
 }
+
+const parseOptionalNumber = (raw: string): number | null => {
+    const trimmed = raw.trim().replace(',', '.');
+    if (!trimmed) return null;
+    const num = Number(trimmed);
+    return Number.isFinite(num) ? num : null;
+};
 
 const MONTHS_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
@@ -59,15 +78,99 @@ export const OnRadarTable: React.FC<OnRadarTableProps> = ({
     isLoading,
     isAuthenticated,
     onQuickAdd,
+    onFilterSummaryChange,
 }) => {
     const [lawFilter, setLawFilter] = useState<LawFilter>('ALL');
     const [searchQuery, setSearchQuery] = useState('');
+    const [sectorFilter, setSectorFilter] = useState<string>('ALL');
+    const [amortFilter, setAmortFilter] = useState<AmortFilter>('ALL');
+    const [minTir, setMinTir] = useState<string>('');
+    const [maxParity, setMaxParity] = useState<string>('');
+    const [maxMaturityYear, setMaxMaturityYear] = useState<string>('ALL');
+    const [maxDuration, setMaxDuration] = useState<string>('');
+    const [minVolume, setMinVolume] = useState<string>('');
+    const [minOps, setMinOps] = useState<string>('');
+    const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
+
     const [sortKey, setSortKey] = useState<SortKey>('tir');
     const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
     const [activePopover, setActivePopover] = useState<PopoverState | null>(null);
 
     const popoverRef = useRef<HTMLDivElement | null>(null);
     const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+    const availableSectors = useMemo(() => {
+        const set = new Set<string>();
+        for (const r of rows) {
+            if (r.sector && r.sector.trim()) set.add(r.sector.trim());
+        }
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }, [rows]);
+
+    const availableMaturityYears = useMemo(() => {
+        const set = new Set<number>();
+        for (const r of rows) {
+            const yr = Number((r.maturity_date || '').slice(0, 4));
+            if (Number.isFinite(yr) && yr >= 2026) set.add(yr);
+        }
+        return Array.from(set).sort((a, b) => a - b);
+    }, [rows]);
+
+    const advancedActiveCount = useMemo(() => {
+        let count = 0;
+        if (parseOptionalNumber(minTir) != null) count++;
+        if (parseOptionalNumber(maxParity) != null) count++;
+        if (maxMaturityYear !== 'ALL') count++;
+        if (parseOptionalNumber(maxDuration) != null) count++;
+        if (parseOptionalNumber(minVolume) != null) count++;
+        if (parseOptionalNumber(minOps) != null) count++;
+        if (sectorFilter !== 'ALL') count++;
+        if (amortFilter !== 'ALL') count++;
+        return count;
+    }, [minTir, maxParity, maxMaturityYear, maxDuration, minVolume, minOps, sectorFilter, amortFilter]);
+
+    const hasAnyFilter = lawFilter !== 'ALL' || searchQuery.trim() !== '' || advancedActiveCount > 0;
+
+    const clearAllFilters = () => {
+        setLawFilter('ALL');
+        setSearchQuery('');
+        setSectorFilter('ALL');
+        setAmortFilter('ALL');
+        setMinTir('');
+        setMaxParity('');
+        setMaxMaturityYear('ALL');
+        setMaxDuration('');
+        setMinVolume('');
+        setMinOps('');
+    };
+
+    // Presets de 1 click (reflejan y modifican los filtros reales)
+    const isTargetZoneActive = lawFilter === 'NY' && parseOptionalNumber(minTir) === 6.5;
+    const isBelowParActive = parseOptionalNumber(maxParity) === 100;
+    const isShortTermActive = maxMaturityYear === '2028';
+    const isHighLiqActive = parseOptionalNumber(minVolume) === 100000;
+
+    const toggleTargetZone = () => {
+        if (isTargetZoneActive) {
+            setLawFilter('ALL');
+            setMinTir('');
+        } else {
+            setLawFilter('NY');
+            setMinTir('6.5');
+        }
+    };
+
+    const toggleBelowPar = () => {
+        setMaxParity(isBelowParActive ? '' : '100');
+    };
+
+    const toggleShortTerm = () => {
+        setMaxMaturityYear(isShortTermActive ? 'ALL' : '2028');
+    };
+
+    const toggleHighLiq = () => {
+        setMinVolume(isHighLiqActive ? '' : '100000');
+    };
 
     // Cerrar popover al hacer click afuera o presionar Escape
     useEffect(() => {
@@ -133,8 +236,28 @@ export const OnRadarTable: React.FC<OnRadarTableProps> = ({
 
     const filteredAndSorted = useMemo(() => {
         const q = searchQuery.trim().toLowerCase();
+        const minTirVal = parseOptionalNumber(minTir);
+        const maxParityVal = parseOptionalNumber(maxParity);
+        const maxMatYearVal = maxMaturityYear !== 'ALL' ? Number(maxMaturityYear) : null;
+        const maxDurVal = parseOptionalNumber(maxDuration);
+        const minVolVal = parseOptionalNumber(minVolume);
+        const minOpsVal = parseOptionalNumber(minOps);
+
         const filtered = rows.filter((r) => {
             if (lawFilter !== 'ALL' && r.law !== lawFilter) return false;
+            if (sectorFilter !== 'ALL' && (r.sector || '').trim() !== sectorFilter) return false;
+            if (amortFilter !== 'ALL' && r.amortization_type !== amortFilter) return false;
+            if (minTirVal != null && (r.tir == null || r.tir < minTirVal)) return false;
+            if (maxParityVal != null && (r.parity == null || r.parity > maxParityVal)) return false;
+            if (maxMatYearVal != null) {
+                const yr = Number((r.maturity_date || '').slice(0, 4));
+                if (!Number.isFinite(yr) || yr > maxMatYearVal) return false;
+            }
+            if (maxDurVal != null && (r.modified_duration == null || r.modified_duration > maxDurVal)) {
+                return false;
+            }
+            if (minVolVal != null && (r.volume == null || r.volume < minVolVal)) return false;
+            if (minOpsVal != null && (r.q_op == null || r.q_op < minOpsVal)) return false;
             if (q) {
                 const hay = `${r.ticker_d} ${r.ticker_o ?? ''} ${r.issuer} ${r.sector ?? ''}`.toLowerCase();
                 if (!hay.includes(q)) return false;
@@ -159,7 +282,39 @@ export const OnRadarTable: React.FC<OnRadarTableProps> = ({
             if (vb == null) return -1;
             return (Number(va) - Number(vb)) * mult;
         });
-    }, [rows, lawFilter, searchQuery, sortKey, sortDir]);
+    }, [
+        rows,
+        lawFilter,
+        sectorFilter,
+        amortFilter,
+        minTir,
+        maxParity,
+        maxMaturityYear,
+        maxDuration,
+        minVolume,
+        minOps,
+        searchQuery,
+        sortKey,
+        sortDir,
+    ]);
+
+    // Reportar resumen filtrado al Dashboard para actualizar TIR Prom. Radar en el Header
+    useEffect(() => {
+        if (!onFilterSummaryChange) return;
+        const validTirs = filteredAndSorted
+            .map((r) => r.tir)
+            .filter((t): t is number => t != null && Number.isFinite(t) && t > 0 && t <= 40);
+        const avgTir =
+            validTirs.length > 0
+                ? validTirs.reduce((sum, v) => sum + v, 0) / validTirs.length
+                : null;
+        onFilterSummaryChange({
+            avgTir,
+            filteredCount: filteredAndSorted.length,
+            totalCount: rows.length,
+            isFiltered: hasAnyFilter,
+        });
+    }, [filteredAndSorted, rows.length, hasAnyFilter, onFilterSummaryChange]);
 
     const SortIcon = ({ col }: { col: SortKey }) => {
         if (sortKey !== col) return <ArrowUpDown className="w-3 h-3 opacity-40 inline ml-0.5" />;
@@ -297,41 +452,243 @@ export const OnRadarTable: React.FC<OnRadarTableProps> = ({
 
     return (
         <div className="flex flex-col flex-1 min-h-0">
-            {/* Barra de filtros */}
-            <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-slate-800/70 shrink-0">
-                <div className="inline-flex items-center gap-1 rounded-md bg-slate-900/80 border border-slate-800 p-0.5">
-                    {(['ALL', 'NY', 'ARG'] as LawFilter[]).map((law) => (
+            {/* Barra de filtros Nivel 1: Ley + Buscador + Toggle Avanzados + Limpiar */}
+            <div className="flex flex-col gap-1.5 py-2 border-b border-slate-800/70 shrink-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-1 rounded-md bg-slate-900/80 border border-slate-800 p-0.5">
+                        {(['ALL', 'NY', 'ARG'] as LawFilter[]).map((law) => (
+                            <button
+                                key={law}
+                                type="button"
+                                onClick={() => setLawFilter(law)}
+                                className={`px-2 py-0.5 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
+                                    lawFilter === law
+                                        ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                                }`}
+                            >
+                                {law === 'ALL' ? `Todas (${rows.length})` : `Ley ${law}`}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="flex items-center gap-1.5 flex-1 justify-end min-w-[180px]">
+                        <div className="relative flex-1 max-w-xs min-w-[140px]">
+                            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Buscar ticker, emisor o sector..."
+                                className="w-full bg-slate-900/80 border border-slate-700/80 rounded-md pl-8 pr-2.5 py-1 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-sky-500/60"
+                            />
+                        </div>
+
                         <button
-                            key={law}
                             type="button"
-                            onClick={() => setLawFilter(law)}
-                            className={`px-2 py-0.5 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
-                                lawFilter === law
-                                    ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                            onClick={() => setShowAdvancedFilters((prev) => !prev)}
+                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                showAdvancedFilters || advancedActiveCount > 0
+                                    ? 'bg-sky-500/15 text-sky-300 border-sky-500/40'
+                                    : 'bg-slate-900/80 text-slate-300 border-slate-700/80 hover:border-slate-600'
                             }`}
                         >
-                            {law === 'ALL' ? `Todas (${rows.length})` : `Ley ${law}`}
+                            <SlidersHorizontal className="w-3 h-3" />
+                            <span>Filtros</span>
+                            {advancedActiveCount > 0 && (
+                                <span className="px-1 py-0.2 rounded-full text-[10px] bg-sky-500/30 text-sky-200">
+                                    {advancedActiveCount}
+                                </span>
+                            )}
                         </button>
-                    ))}
+
+                        {hasAnyFilter && (
+                            <button
+                                type="button"
+                                onClick={clearAllFilters}
+                                title="Limpiar todos los filtros"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20 transition-colors cursor-pointer whitespace-nowrap"
+                            >
+                                <RotateCcw className="w-3 h-3" />
+                                <span className="hidden sm:inline">Limpiar</span>
+                            </button>
+                        )}
+                    </div>
                 </div>
 
-                <div className="relative flex-1 max-w-xs min-w-[160px]">
-                    <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Buscar ticker, emisor o sector..."
-                        className="w-full bg-slate-900/80 border border-slate-700/80 rounded-md pl-8 pr-2.5 py-1 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-sky-500/60"
-                    />
+                {/* Nivel 2A: Presets de 1 click + Contador de coincidencias */}
+                <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 shrink-0">
+                            Presets:
+                        </span>
+                        <button
+                            type="button"
+                            onClick={toggleTargetZone}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                isTargetZoneActive
+                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                    : 'bg-slate-900/70 text-slate-400 border-slate-700/70 hover:text-slate-200'
+                            }`}
+                        >
+                            Zona Objetivo (TIR ≥ 6.5% · NY)
+                        </button>
+                        <button
+                            type="button"
+                            onClick={toggleBelowPar}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                isBelowParActive
+                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                    : 'bg-slate-900/70 text-slate-400 border-slate-700/70 hover:text-slate-200'
+                            }`}
+                        >
+                            Bajo la par (&lt;100%)
+                        </button>
+                        <button
+                            type="button"
+                            onClick={toggleShortTerm}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                isShortTermActive
+                                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+                                    : 'bg-slate-900/70 text-slate-400 border-slate-700/70 hover:text-slate-200'
+                            }`}
+                        >
+                            Cortas (≤ 2028)
+                        </button>
+                        <button
+                            type="button"
+                            onClick={toggleHighLiq}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                isHighLiqActive
+                                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+                                    : 'bg-slate-900/70 text-slate-400 border-slate-700/70 hover:text-slate-200'
+                            }`}
+                        >
+                            Alta Liquidez (Vol ≥ 100k)
+                        </button>
+                    </div>
+
+                    <div className="text-[11px] text-slate-400 whitespace-nowrap shrink-0">
+                        Mostrando <span className="font-semibold text-slate-200">{filteredAndSorted.length}</span> de{' '}
+                        <span className="font-semibold text-slate-200">{rows.length}</span> ONs
+                    </div>
                 </div>
+
+                {/* Nivel 2B: Panel colapsable de filtros avanzados */}
+                {showAdvancedFilters && (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 mt-0.5 border-t border-slate-800/70">
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>TIR mín (%)</span>
+                            <input
+                                type="number"
+                                step="0.5"
+                                value={minTir}
+                                onChange={(e) => setMinTir(e.target.value)}
+                                placeholder="ej. 6.5"
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-sky-500/60"
+                            />
+                        </label>
+
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>Paridad máx (%)</span>
+                            <input
+                                type="number"
+                                step="1"
+                                value={maxParity}
+                                onChange={(e) => setMaxParity(e.target.value)}
+                                placeholder="ej. 105"
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-sky-500/60"
+                            />
+                        </label>
+
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>Vto hasta (año)</span>
+                            <select
+                                value={maxMaturityYear}
+                                onChange={(e) => setMaxMaturityYear(e.target.value)}
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-sky-500/60"
+                            >
+                                <option value="ALL">Todos</option>
+                                {availableMaturityYears.map((yr) => (
+                                    <option key={yr} value={String(yr)}>
+                                        Hasta {yr}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>Mod. Dur máx</span>
+                            <input
+                                type="number"
+                                step="0.5"
+                                value={maxDuration}
+                                onChange={(e) => setMaxDuration(e.target.value)}
+                                placeholder="ej. 5.0"
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-sky-500/60"
+                            />
+                        </label>
+
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>Volumen mín (VN)</span>
+                            <input
+                                type="number"
+                                step="10000"
+                                value={minVolume}
+                                onChange={(e) => setMinVolume(e.target.value)}
+                                placeholder="ej. 50000"
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-sky-500/60"
+                            />
+                        </label>
+
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>Ops mín</span>
+                            <input
+                                type="number"
+                                step="5"
+                                value={minOps}
+                                onChange={(e) => setMinOps(e.target.value)}
+                                placeholder="ej. 20"
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-sky-500/60"
+                            />
+                        </label>
+
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>Sector</span>
+                            <select
+                                value={sectorFilter}
+                                onChange={(e) => setSectorFilter(e.target.value)}
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-sky-500/60"
+                            >
+                                <option value="ALL">Todos</option>
+                                {availableSectors.map((sec) => (
+                                    <option key={sec} value={sec}>
+                                        {sec}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <label className="flex flex-col gap-0.5 text-[10px] text-slate-400">
+                            <span>Amortización</span>
+                            <select
+                                value={amortFilter}
+                                onChange={(e) => setAmortFilter(e.target.value as AmortFilter)}
+                                className="bg-slate-900/90 border border-slate-700/80 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-sky-500/60"
+                            >
+                                <option value="ALL">Todas</option>
+                                <option value="BULLET">Bullet</option>
+                                <option value="AMORTIZING">Amortizable</option>
+                            </select>
+                        </label>
+                    </div>
+                )}
             </div>
 
-            {/* Tabla scrollable */}
+            {/* Tabla scrollable (acotada en mobile para no empujar Tracker/Calendario) */}
             <div
                 onScroll={() => activePopover && setActivePopover(null)}
-                className="w-full overflow-x-auto flex-1 min-h-0 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent"
+                className="w-full overflow-x-auto flex-1 min-h-0 max-h-[70vh] md:max-h-none overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent"
             >
                 {isLoading ? (
                     <div className="py-10 text-center text-xs text-slate-400">
