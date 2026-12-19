@@ -22,13 +22,15 @@ import logging
 import math
 import os
 from pathlib import Path
+import sys
 import time
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 import urllib.error
 import urllib.request
 
 from dotenv import load_dotenv
 
+from fixed_income.audit_catalog import print_audit_report
 from fixed_income.on_math import calculate_bond_metrics, get_settlement_date, parse_date
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -235,6 +237,41 @@ def build_snapshot_row(
     return sanitize_value(row)
 
 
+def find_uncataloged_liquid_ons(
+    quotes_by_symbol: Dict[str, Dict[str, Any]],
+    catalog_tickers: Iterable[str],
+    min_volume: float = 100_000.0,
+    min_ops: int = 50,
+    limit: int = 10,
+) -> List[Dict[str, Any]]:
+    """Return top liquid USD ('D') corporate bonds from Data912 missing from catalog."""
+    known = {str(tk).strip().upper() for tk in catalog_tickers if tk}
+    candidates: List[Dict[str, Any]] = []
+
+    for symbol, quote in quotes_by_symbol.items():
+        sym = str(symbol).strip().upper()
+        if not sym.endswith("D") or sym in known:
+            continue
+        price = _positive_float(quote.get("c"))
+        if price is None:
+            continue
+        volume = _finite_float(quote.get("v")) or 0.0
+        q_op_raw = _finite_float(quote.get("q_op"))
+        q_op = int(q_op_raw) if q_op_raw is not None else 0
+        if volume >= min_volume or q_op >= min_ops:
+            candidates.append(
+                {
+                    "ticker_d": sym,
+                    "price_usd": round(price, 2),
+                    "volume": round(volume, 2),
+                    "q_op": q_op,
+                }
+            )
+
+    candidates.sort(key=lambda item: (item["volume"], item["q_op"]), reverse=True)
+    return candidates[: max(0, int(limit))]
+
+
 def run_pipeline(
     seed_only: bool = False,
     dry_run: bool = False,
@@ -276,6 +313,23 @@ def run_pipeline(
     elif dry_run:
         logger.info("Dry-run computed %d ON snapshots for date %s.", len(snapshots), run_date)
 
+    # Passive out-of-catalog liquidity detector (zero extra network calls)
+    uncataloged = find_uncataloged_liquid_ons(
+        quotes_by_symbol,
+        catalog_tickers=[row.get("ticker_d", "") for row in active_catalog],
+    )
+    if uncataloged:
+        summary = ", ".join(
+            f"{item['ticker_d']} (px={item['price_usd']:.2f}, vol={item['volume']:,.0f}, ops={item['q_op']})"
+            for item in uncataloged
+        )
+        logger.warning(
+            "Detected %d liquid USD ON(s) outside on_catalog (top %d by volume): %s",
+            len(uncataloged),
+            len(uncataloged),
+            summary,
+        )
+
     return snapshots
 
 
@@ -283,37 +337,9 @@ def print_audit_table(
     catalog_rows: Sequence[Dict[str, Any]],
     snapshots: Sequence[Dict[str, Any]],
     valuation_date: str,
-) -> None:
-    """Print a compact audit table comparing catalog schedules against live TIR/Parity."""
-    t0 = get_settlement_date(valuation_date, settlement_days=1)
-    by_ticker = {str(r["ticker_d"]).upper(): r for r in catalog_rows}
-    print(f"\n=== AUDIT RENTA FIJA | Val={valuation_date} | Settlement(T+1)={t0} ===")
-    print(
-        f"{'TICKER':<7} {'EMISOR':<20} {'CUPON':>6} {'VTO':<10} {'PX_USD':>7} "
-        f"{'VR':>6} {'AI':>5} {'PAR%':>7} {'TIR%':>7}  PROX_FLUJO"
-    )
-    print("-" * 114)
-    for snap in snapshots:
-        tk = snap["ticker_d"]
-        cat = by_ticker.get(tk, {})
-        cfs = cat.get("cashflows") or []
-        future = [cf for cf in cfs if parse_date(cf["date"]) > t0]
-        nxt = (
-            f"{future[0]['date']}: int={future[0]['interest']:.3f} + amort={future[0]['amortization']:.2f}"
-            if future
-            else "VENCIDA"
-        )
-        px = f"{snap['price_usd']:.2f}" if snap["price_usd"] is not None else "-"
-        par = f"{snap['parity']:.2f}" if snap["parity"] is not None else "-"
-        tir = f"{snap['tir']:.2f}" if snap["tir"] is not None else "-"
-        flag = ""
-        if snap["tir"] is not None and (snap["tir"] < 3.0 or snap["tir"] > 12.0):
-            flag = "  [!REVISAR]"
-        print(
-            f"{tk:<7} {str(cat.get('issuer', ''))[:19]:<20} {float(cat.get('coupon_rate', 0)):>6.3f} "
-            f"{str(cat.get('maturity_date', '')):<10} {px:>7} {snap['residual_value']:>6.2f} "
-            f"{snap['accrued_interest']:>5.2f} {par:>7} {tir:>7}  {nxt}{flag}"
-        )
+) -> Dict[str, Any]:
+    """Print the formatted static + dynamic audit report for all catalog ONs."""
+    return print_audit_report(catalog_rows, snapshots, valuation_date)
 
 
 def main() -> None:
@@ -321,6 +347,7 @@ def main() -> None:
     parser.add_argument("--seed-only", action="store_true", help="Only sync catalog_seed.json to on_catalog.")
     parser.add_argument("--dry-run", action="store_true", help="Fetch Data912 and compute snapshots without writing to Supabase.")
     parser.add_argument("--audit", action="store_true", help="Dry-run and print a formatted audit table of all ONs.")
+    parser.add_argument("--strict", action="store_true", help="With --audit, exit with code 1 if static structural errors exist.")
     parser.add_argument("--date", dest="valuation_date", default=None, help="Override valuation date (YYYY-MM-DD).")
     args = parser.parse_args()
 
@@ -332,7 +359,9 @@ def main() -> None:
         valuation_date=run_date,
     )
     if args.audit and snapshots:
-        print_audit_table(load_catalog_seed(), snapshots, run_date)
+        audit_result = print_audit_table(load_catalog_seed(), snapshots, run_date)
+        if args.strict and audit_result["structural_error_count"] > 0:
+            sys.exit(1)
     elif args.dry_run and snapshots:
         print(json.dumps(snapshots, indent=2))
 

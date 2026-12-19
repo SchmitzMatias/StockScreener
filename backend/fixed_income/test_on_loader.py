@@ -2,9 +2,15 @@ import unittest
 from datetime import date
 from unittest.mock import MagicMock, patch
 
+from fixed_income.audit_catalog import (
+    audit_snapshot_dynamic,
+    run_catalog_audit,
+    validate_catalog_static,
+)
 from fixed_income.on_loader import (
     build_snapshot_row,
     extract_mep_reference,
+    find_uncataloged_liquid_ons,
     load_catalog_seed,
     run_pipeline,
     sanitize_value,
@@ -16,7 +22,7 @@ class TestCatalogSeedAndLoader(unittest.TestCase):
     def test_catalog_seed_integrity(self):
         seed = load_catalog_seed()
         self.assertGreaterEqual(len(seed), 15)
-        self.assertLessEqual(len(seed), 25)
+        self.assertLessEqual(len(seed), 100)
 
         seen_tickers = set()
         for row in seed:
@@ -182,6 +188,87 @@ class TestCatalogSeedAndLoader(unittest.TestCase):
         # Verify sync_catalog_seed directly
         count = sync_catalog_seed(mock_sb, seed_sample)
         self.assertEqual(count, 1)
+
+    def test_validate_catalog_static_catches_structural_errors(self):
+        bad_rows = [
+            {
+                "ticker_d": "BAD1D",
+                "ticker_o": "BAD1O",
+                "issuer": "Test",
+                "law": "INVALID",
+                "issue_date": "2025-01-01",
+                "maturity_date": "2027-01-01",
+                "coupon_rate": 8.0,
+                "coupon_frequency": "SEMIANNUAL",
+                "is_active": True,
+                "cashflows": [
+                    {"date": "2026-07-01", "interest": 9.5, "amortization": 0.0},  # coupon too high
+                    {"date": "2026-06-01", "interest": 4.0, "amortization": 100.0},  # unsorted + != maturity
+                ],
+            },
+            {
+                "ticker_d": "BAD1D",  # duplicate ticker_d
+                "ticker_o": "BAD1O",  # duplicate ticker_o
+                "issuer": "Test Dup",
+                "law": "NY",
+                "issue_date": "2024-01-01",
+                "maturity_date": "2025-01-01",
+                "coupon_rate": 7.0,
+                "coupon_frequency": "SEMIANNUAL",
+                "is_active": True,
+                "cashflows": [
+                    {"date": "2025-01-01", "interest": 3.5, "amortization": 100.0},  # matured => VR <= 0
+                ],
+            },
+        ]
+        errs = validate_catalog_static(bad_rows, valuation_date="2026-12-18")
+        self.assertIn("BAD1D", errs)
+        joined = " | ".join(errs["BAD1D"])
+        self.assertIn("law inválida", joined)
+        self.assertIn("no crecientes", joined)
+        self.assertIn("maturity_date", joined)
+        self.assertIn("duplicado", joined)
+        self.assertIn("VR <= 0", joined)
+        self.assertIn("cupón", joined)
+
+    def test_audit_snapshot_dynamic_flags_outliers(self):
+        self.assertEqual(
+            audit_snapshot_dynamic({"price_usd": 101.0, "residual_value": 100.0, "parity": 100.5, "tir": 7.5}),
+            [],
+        )
+        flags_low_parity = audit_snapshot_dynamic(
+            {"price_usd": 60.0, "residual_value": 100.0, "parity": 60.0, "tir": 25.0}
+        )
+        self.assertIn("[!PARIDAD]", flags_low_parity)
+        self.assertIn("[!TIR]", flags_low_parity)
+
+        flags_missing = audit_snapshot_dynamic(
+            {"price_usd": None, "residual_value": 0.0, "parity": None, "tir": None}
+        )
+        self.assertIn("[!SIN_COTIZACION]", flags_missing)
+        self.assertIn("[!VR<=0]", flags_missing)
+
+        report = run_catalog_audit(
+            catalog_rows=[],
+            snapshots=[{"ticker_d": "TESTD", "price_usd": None, "residual_value": 100.0, "parity": None, "tir": None}],
+            valuation_date="2026-12-18",
+        )
+        self.assertEqual(report["no_price_count"], 1)
+        self.assertEqual(report["flagged_count"], 1)
+
+    def test_find_uncataloged_liquid_ons_filters_and_sorts(self):
+        quotes = {
+            "YM34D": {"symbol": "YM34D", "c": 106.0, "v": 800000.0, "q_op": 500},  # already in catalog
+            "YM43D": {"symbol": "YM43D", "c": 98.8, "v": 1300000.0, "q_op": 700},  # liquid by vol+ops
+            "YM43O": {"symbol": "YM43O", "c": 160000.0, "v": 900000.0, "q_op": 400},  # not D
+            "RETAILD": {"symbol": "RETAILD", "c": 101.0, "v": 40000.0, "q_op": 80},  # liquid by q_op
+            "ILLIQD": {"symbol": "ILLIQD", "c": 99.0, "v": 5000.0, "q_op": 5},  # below threshold
+            "ZEROPXD": {"symbol": "ZEROPXD", "c": 0.0, "v": 500000.0, "q_op": 100},  # no valid price
+        }
+        found = find_uncataloged_liquid_ons(quotes, catalog_tickers=["YM34D"], min_volume=100_000, min_ops=50, limit=10)
+        self.assertEqual([item["ticker_d"] for item in found], ["YM43D", "RETAILD"])
+        self.assertEqual(found[0]["volume"], 1300000.0)
+        self.assertEqual(found[1]["q_op"], 80)
 
 
 if __name__ == "__main__":

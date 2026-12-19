@@ -12,24 +12,96 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-07-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2026-01-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2026-07-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2027-01-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2027-07-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2028-01-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2028-07-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2029-01-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2029-07-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2030-01-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2030-07-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2031-01-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2031-07-17", "interest": 4.125, "amortization": 0.0},
-      {"date": "2032-01-17", "interest": 4.125, "amortization": 30.0},
-      {"date": "2032-07-17", "interest": 2.8875, "amortization": 0.0},
-      {"date": "2033-01-17", "interest": 2.8875, "amortization": 30.0},
-      {"date": "2033-07-17", "interest": 1.65, "amortization": 0.0},
-      {"date": "2034-01-17", "interest": 1.65, "amortization": 40.0}
+      {
+        "date": "2025-07-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-01-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-07-17",
+        "interest": 4.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-01-17",
+        "interest": 4.125,
+        "amortization": 30.0
+      },
+      {
+        "date": "2032-07-17",
+        "interest": 2.8875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-01-17",
+        "interest": 2.8875,
+        "amortization": 30.0
+      },
+      {
+        "date": "2033-07-17",
+        "interest": 1.65,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-01-17",
+        "interest": 1.65,
+        "amortization": 40.0
+      }
     ]
   },
   {
@@ -45,20 +117,76 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-03-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2025-09-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2026-03-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2026-09-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2027-03-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2027-09-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2028-03-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2028-09-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2029-03-11", "interest": 4.375, "amortization": 0.0},
-      {"date": "2029-09-11", "interest": 4.375, "amortization": 20.0},
-      {"date": "2030-03-11", "interest": 3.5, "amortization": 0.0},
-      {"date": "2030-09-11", "interest": 3.5, "amortization": 20.0},
-      {"date": "2031-03-11", "interest": 2.625, "amortization": 0.0},
-      {"date": "2031-09-11", "interest": 2.625, "amortization": 60.0}
+      {
+        "date": "2025-03-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-09-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-03-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-09-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-11",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-11",
+        "interest": 4.375,
+        "amortization": 20.0
+      },
+      {
+        "date": "2030-03-11",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-09-11",
+        "interest": 3.5,
+        "amortization": 20.0
+      },
+      {
+        "date": "2031-03-11",
+        "interest": 2.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-09-11",
+        "interest": 2.625,
+        "amortization": 60.0
+      }
     ]
   },
   {
@@ -74,16 +202,56 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2026-01-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2026-07-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2027-01-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2027-07-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2028-01-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2028-07-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2029-01-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2029-07-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2030-01-22", "interest": 4.375, "amortization": 0.0},
-      {"date": "2030-07-22", "interest": 4.375, "amortization": 100.0}
+      {
+        "date": "2026-01-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-22",
+        "interest": 4.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-22",
+        "interest": 4.375,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -99,14 +267,46 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-12-30", "interest": 4.5, "amortization": 0.0},
-      {"date": "2026-06-30", "interest": 4.5, "amortization": 14.29},
-      {"date": "2026-12-30", "interest": 3.857, "amortization": 14.29},
-      {"date": "2027-06-30", "interest": 3.2139, "amortization": 14.29},
-      {"date": "2027-12-30", "interest": 2.5709, "amortization": 14.29},
-      {"date": "2028-06-30", "interest": 1.9278, "amortization": 14.28},
-      {"date": "2028-12-30", "interest": 1.2852, "amortization": 14.28},
-      {"date": "2029-06-30", "interest": 0.6426, "amortization": 14.28}
+      {
+        "date": "2025-12-30",
+        "interest": 4.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-30",
+        "interest": 4.5,
+        "amortization": 14.29
+      },
+      {
+        "date": "2026-12-30",
+        "interest": 3.857,
+        "amortization": 14.29
+      },
+      {
+        "date": "2027-06-30",
+        "interest": 3.2139,
+        "amortization": 14.29
+      },
+      {
+        "date": "2027-12-30",
+        "interest": 2.5709,
+        "amortization": 14.29
+      },
+      {
+        "date": "2028-06-30",
+        "interest": 1.9278,
+        "amortization": 14.28
+      },
+      {
+        "date": "2028-12-30",
+        "interest": 1.2852,
+        "amortization": 14.28
+      },
+      {
+        "date": "2029-06-30",
+        "interest": 0.6426,
+        "amortization": 14.28
+      }
     ]
   },
   {
@@ -122,13 +322,41 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2026-06-02", "interest": 3.5, "amortization": 0.0},
-      {"date": "2026-12-02", "interest": 3.5, "amortization": 0.0},
-      {"date": "2027-06-02", "interest": 3.5, "amortization": 0.0},
-      {"date": "2027-12-02", "interest": 3.5, "amortization": 0.0},
-      {"date": "2028-06-02", "interest": 3.5, "amortization": 0.0},
-      {"date": "2028-12-02", "interest": 3.5, "amortization": 0.0},
-      {"date": "2029-03-02", "interest": 1.75, "amortization": 100.0}
+      {
+        "date": "2026-06-02",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-02",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-02",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-02",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-02",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-02",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-02",
+        "interest": 1.75,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -144,24 +372,96 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2026-12-18", "interest": 1.8875, "amortization": 0.0},
-      {"date": "2027-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2027-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2028-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2028-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2029-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2029-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2030-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2030-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2031-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2031-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2032-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2032-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2033-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2033-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2034-06-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2034-12-18", "interest": 3.775, "amortization": 0.0},
-      {"date": "2035-06-18", "interest": 3.775, "amortization": 100.0}
+      {
+        "date": "2026-12-18",
+        "interest": 1.8875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-06-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-12-18",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-06-18",
+        "interest": 3.775,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -177,20 +477,76 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-04-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2025-10-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2026-04-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2026-10-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2027-04-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2027-10-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2028-04-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2028-10-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2029-04-10", "interest": 3.825, "amortization": 0.0},
-      {"date": "2029-10-10", "interest": 3.825, "amortization": 33.0},
-      {"date": "2030-04-10", "interest": 2.5628, "amortization": 0.0},
-      {"date": "2030-10-10", "interest": 2.5628, "amortization": 33.0},
-      {"date": "2031-04-10", "interest": 1.3005, "amortization": 0.0},
-      {"date": "2031-10-10", "interest": 1.3005, "amortization": 34.0}
+      {
+        "date": "2025-04-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-10",
+        "interest": 3.825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-10",
+        "interest": 3.825,
+        "amortization": 33.0
+      },
+      {
+        "date": "2030-04-10",
+        "interest": 2.5628,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-10-10",
+        "interest": 2.5628,
+        "amortization": 33.0
+      },
+      {
+        "date": "2031-04-10",
+        "interest": 1.3005,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-10-10",
+        "interest": 1.3005,
+        "amortization": 34.0
+      }
     ]
   },
   {
@@ -206,30 +562,126 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2026-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2027-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2027-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2028-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2028-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2029-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2029-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2030-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2030-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2031-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2031-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2032-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2032-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2033-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2033-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2034-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2034-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2035-04-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2035-10-08", "interest": 3.9375, "amortization": 0.0},
-      {"date": "2036-04-08", "interest": 3.9375, "amortization": 33.0},
-      {"date": "2036-10-08", "interest": 2.6381, "amortization": 0.0},
-      {"date": "2037-04-08", "interest": 2.6381, "amortization": 33.0},
-      {"date": "2037-10-08", "interest": 1.3388, "amortization": 0.0},
-      {"date": "2038-04-08", "interest": 1.3388, "amortization": 34.0}
+      {
+        "date": "2026-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-04-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-10-08",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2036-04-08",
+        "interest": 3.9375,
+        "amortization": 33.0
+      },
+      {
+        "date": "2036-10-08",
+        "interest": 2.6381,
+        "amortization": 0.0
+      },
+      {
+        "date": "2037-04-08",
+        "interest": 2.6381,
+        "amortization": 33.0
+      },
+      {
+        "date": "2037-10-08",
+        "interest": 1.3388,
+        "amortization": 0.0
+      },
+      {
+        "date": "2038-04-08",
+        "interest": 1.3388,
+        "amortization": 34.0
+      }
     ]
   },
   {
@@ -245,20 +697,76 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-03-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2025-09-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2026-03-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2026-09-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2027-03-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2027-09-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2028-03-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2028-09-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2029-03-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2029-09-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2030-03-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2030-09-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2031-03-10", "interest": 3.975, "amortization": 0.0},
-      {"date": "2031-09-10", "interest": 3.975, "amortization": 100.0}
+      {
+        "date": "2025-03-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-09-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-03-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-09-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-03-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-09-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-03-10",
+        "interest": 3.975,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-09-10",
+        "interest": 3.975,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -274,22 +782,86 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-11-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2026-05-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2026-11-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2027-05-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2027-11-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2028-05-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2028-11-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2029-05-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2029-11-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2030-05-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2030-11-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2031-05-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2031-11-28", "interest": 4.625, "amortization": 0.0},
-      {"date": "2032-05-28", "interest": 4.625, "amortization": 50.0},
-      {"date": "2032-11-28", "interest": 2.3125, "amortization": 0.0},
-      {"date": "2033-05-28", "interest": 2.3125, "amortization": 50.0}
+      {
+        "date": "2025-11-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-05-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-05-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-11-28",
+        "interest": 4.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-05-28",
+        "interest": 4.625,
+        "amortization": 50.0
+      },
+      {
+        "date": "2032-11-28",
+        "interest": 2.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-05-28",
+        "interest": 2.3125,
+        "amortization": 50.0
+      }
     ]
   },
   {
@@ -305,26 +877,106 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2026-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2027-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2027-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2028-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2028-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2029-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2029-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2030-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2030-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2031-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2031-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2032-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2032-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2033-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2033-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2034-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2034-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2035-01-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2035-07-20", "interest": 4.3125, "amortization": 0.0},
-      {"date": "2036-01-20", "interest": 4.3125, "amortization": 100.0}
+      {
+        "date": "2026-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-01-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-07-20",
+        "interest": 4.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2036-01-20",
+        "interest": 4.3125,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -340,26 +992,106 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2026-03-31", "interest": 4.0, "amortization": 0.0},
-      {"date": "2026-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2027-03-31", "interest": 4.0, "amortization": 0.0},
-      {"date": "2027-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2028-03-31", "interest": 4.0, "amortization": 0.0},
-      {"date": "2028-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2029-03-31", "interest": 4.0, "amortization": 0.0},
-      {"date": "2029-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2030-03-31", "interest": 4.0, "amortization": 0.0},
-      {"date": "2030-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2031-03-31", "interest": 4.0, "amortization": 0.0},
-      {"date": "2031-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2032-03-31", "interest": 4.0, "amortization": 0.0},
-      {"date": "2032-09-30", "interest": 4.0, "amortization": 0.0},
-      {"date": "2033-03-31", "interest": 4.0, "amortization": 33.33},
-      {"date": "2033-09-30", "interest": 2.6668, "amortization": 0.0},
-      {"date": "2034-03-31", "interest": 2.6668, "amortization": 33.33},
-      {"date": "2034-09-30", "interest": 1.3336, "amortization": 0.0},
-      {"date": "2035-03-31", "interest": 1.3336, "amortization": 33.34}
+      {
+        "date": "2025-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-03-31",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-31",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-31",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-31",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-03-31",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-03-31",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-03-31",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-09-30",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-03-31",
+        "interest": 4.0,
+        "amortization": 33.33
+      },
+      {
+        "date": "2033-09-30",
+        "interest": 2.6668,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-03-31",
+        "interest": 2.6668,
+        "amortization": 33.33
+      },
+      {
+        "date": "2034-09-30",
+        "interest": 1.3336,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-03-31",
+        "interest": 1.3336,
+        "amortization": 33.34
+      }
     ]
   },
   {
@@ -375,15 +1107,51 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2024-06-22", "interest": 4.375, "amortization": 17.5},
-      {"date": "2024-12-22", "interest": 3.6094, "amortization": 0.0},
-      {"date": "2025-06-22", "interest": 3.6094, "amortization": 17.5},
-      {"date": "2025-12-22", "interest": 2.8438, "amortization": 0.0},
-      {"date": "2026-06-22", "interest": 2.8438, "amortization": 17.5},
-      {"date": "2026-12-22", "interest": 2.0781, "amortization": 0.0},
-      {"date": "2027-06-22", "interest": 2.0781, "amortization": 17.5},
-      {"date": "2027-12-22", "interest": 1.3125, "amortization": 0.0},
-      {"date": "2028-06-22", "interest": 1.3125, "amortization": 30.0}
+      {
+        "date": "2024-06-22",
+        "interest": 4.375,
+        "amortization": 17.5
+      },
+      {
+        "date": "2024-12-22",
+        "interest": 3.6094,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-06-22",
+        "interest": 3.6094,
+        "amortization": 17.5
+      },
+      {
+        "date": "2025-12-22",
+        "interest": 2.8438,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-22",
+        "interest": 2.8438,
+        "amortization": 17.5
+      },
+      {
+        "date": "2026-12-22",
+        "interest": 2.0781,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-22",
+        "interest": 2.0781,
+        "amortization": 17.5
+      },
+      {
+        "date": "2027-12-22",
+        "interest": 1.3125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-22",
+        "interest": 1.3125,
+        "amortization": 30.0
+      }
     ]
   },
   {
@@ -399,22 +1167,86 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2024-10-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2025-04-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2025-10-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2026-04-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2026-10-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2027-04-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2027-10-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2028-04-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2028-10-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2029-04-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2029-10-30", "interest": 4.25, "amortization": 0.0},
-      {"date": "2030-04-30", "interest": 4.25, "amortization": 33.33},
-      {"date": "2030-10-30", "interest": 2.8335, "amortization": 0.0},
-      {"date": "2031-04-30", "interest": 2.8335, "amortization": 33.33},
-      {"date": "2031-10-30", "interest": 1.417, "amortization": 0.0},
-      {"date": "2032-04-30", "interest": 1.417, "amortization": 33.34}
+      {
+        "date": "2024-10-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-04-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-04-30",
+        "interest": 4.25,
+        "amortization": 33.33
+      },
+      {
+        "date": "2030-10-30",
+        "interest": 2.8335,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-04-30",
+        "interest": 2.8335,
+        "amortization": 33.33
+      },
+      {
+        "date": "2031-10-30",
+        "interest": 1.417,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-04-30",
+        "interest": 1.417,
+        "amortization": 33.34
+      }
     ]
   },
   {
@@ -430,11 +1262,31 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-04-30", "interest": 4.5625, "amortization": 20.0},
-      {"date": "2025-10-30", "interest": 3.65, "amortization": 20.0},
-      {"date": "2026-04-30", "interest": 2.7375, "amortization": 20.0},
-      {"date": "2026-10-30", "interest": 1.825, "amortization": 20.0},
-      {"date": "2027-04-30", "interest": 0.9125, "amortization": 20.0}
+      {
+        "date": "2025-04-30",
+        "interest": 4.5625,
+        "amortization": 20.0
+      },
+      {
+        "date": "2025-10-30",
+        "interest": 3.65,
+        "amortization": 20.0
+      },
+      {
+        "date": "2026-04-30",
+        "interest": 2.7375,
+        "amortization": 20.0
+      },
+      {
+        "date": "2026-10-30",
+        "interest": 1.825,
+        "amortization": 20.0
+      },
+      {
+        "date": "2027-04-30",
+        "interest": 0.9125,
+        "amortization": 20.0
+      }
     ]
   },
   {
@@ -450,20 +1302,76 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-01-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2025-07-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2026-01-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2026-07-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2027-01-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2027-07-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2028-01-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2028-07-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2029-01-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2029-07-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2030-01-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2030-07-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2031-01-24", "interest": 4.25, "amortization": 0.0},
-      {"date": "2031-07-24", "interest": 4.25, "amortization": 100.0}
+      {
+        "date": "2025-01-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-07-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-01-24",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-07-24",
+        "interest": 4.25,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -479,10 +1387,26 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2026-01-24", "interest": 4.0, "amortization": 0.0},
-      {"date": "2026-07-24", "interest": 4.0, "amortization": 0.0},
-      {"date": "2027-01-24", "interest": 4.0, "amortization": 0.0},
-      {"date": "2027-07-24", "interest": 4.0, "amortization": 100.0}
+      {
+        "date": "2026-01-24",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-24",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-24",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-24",
+        "interest": 4.0,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -498,27 +1422,111 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2026-08-01", "interest": 2.125, "amortization": 2.42},
-      {"date": "2026-11-01", "interest": 2.0736, "amortization": 0.0},
-      {"date": "2027-02-01", "interest": 2.0736, "amortization": 5.0},
-      {"date": "2027-05-01", "interest": 1.9673, "amortization": 5.0},
-      {"date": "2027-08-01", "interest": 1.8611, "amortization": 5.0},
-      {"date": "2027-11-01", "interest": 1.7548, "amortization": 5.0},
-      {"date": "2028-02-01", "interest": 1.6486, "amortization": 5.0},
-      {"date": "2028-05-01", "interest": 1.5423, "amortization": 5.0},
-      {"date": "2028-08-01", "interest": 1.4361, "amortization": 5.0},
-      {"date": "2028-11-01", "interest": 1.3298, "amortization": 5.0},
-      {"date": "2029-02-01", "interest": 1.2236, "amortization": 5.0},
-      {"date": "2029-05-01", "interest": 1.1173, "amortization": 5.0},
-      {"date": "2029-08-01", "interest": 1.0111, "amortization": 5.0},
-      {"date": "2029-11-01", "interest": 0.9048, "amortization": 5.0},
-      {"date": "2030-02-01", "interest": 0.7986, "amortization": 5.0},
-      {"date": "2030-05-01", "interest": 0.6923, "amortization": 5.0},
-      {"date": "2030-08-01", "interest": 0.5861, "amortization": 5.0},
-      {"date": "2030-11-01", "interest": 0.4798, "amortization": 5.0},
-      {"date": "2031-02-01", "interest": 0.3736, "amortization": 5.0},
-      {"date": "2031-05-01", "interest": 0.2673, "amortization": 5.0},
-      {"date": "2031-08-01", "interest": 0.1611, "amortization": 7.58}
+      {
+        "date": "2026-08-01",
+        "interest": 2.125,
+        "amortization": 2.42
+      },
+      {
+        "date": "2026-11-01",
+        "interest": 2.0736,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-01",
+        "interest": 2.0736,
+        "amortization": 5.0
+      },
+      {
+        "date": "2027-05-01",
+        "interest": 1.9673,
+        "amortization": 5.0
+      },
+      {
+        "date": "2027-08-01",
+        "interest": 1.8611,
+        "amortization": 5.0
+      },
+      {
+        "date": "2027-11-01",
+        "interest": 1.7548,
+        "amortization": 5.0
+      },
+      {
+        "date": "2028-02-01",
+        "interest": 1.6486,
+        "amortization": 5.0
+      },
+      {
+        "date": "2028-05-01",
+        "interest": 1.5423,
+        "amortization": 5.0
+      },
+      {
+        "date": "2028-08-01",
+        "interest": 1.4361,
+        "amortization": 5.0
+      },
+      {
+        "date": "2028-11-01",
+        "interest": 1.3298,
+        "amortization": 5.0
+      },
+      {
+        "date": "2029-02-01",
+        "interest": 1.2236,
+        "amortization": 5.0
+      },
+      {
+        "date": "2029-05-01",
+        "interest": 1.1173,
+        "amortization": 5.0
+      },
+      {
+        "date": "2029-08-01",
+        "interest": 1.0111,
+        "amortization": 5.0
+      },
+      {
+        "date": "2029-11-01",
+        "interest": 0.9048,
+        "amortization": 5.0
+      },
+      {
+        "date": "2030-02-01",
+        "interest": 0.7986,
+        "amortization": 5.0
+      },
+      {
+        "date": "2030-05-01",
+        "interest": 0.6923,
+        "amortization": 5.0
+      },
+      {
+        "date": "2030-08-01",
+        "interest": 0.5861,
+        "amortization": 5.0
+      },
+      {
+        "date": "2030-11-01",
+        "interest": 0.4798,
+        "amortization": 5.0
+      },
+      {
+        "date": "2031-02-01",
+        "interest": 0.3736,
+        "amortization": 5.0
+      },
+      {
+        "date": "2031-05-01",
+        "interest": 0.2673,
+        "amortization": 5.0
+      },
+      {
+        "date": "2031-08-01",
+        "interest": 0.1611,
+        "amortization": 7.58
+      }
     ]
   },
   {
@@ -534,14 +1542,46 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-05-15", "interest": 3.5, "amortization": 0.0},
-      {"date": "2025-11-15", "interest": 3.5, "amortization": 0.0},
-      {"date": "2026-05-15", "interest": 3.5, "amortization": 0.0},
-      {"date": "2026-11-15", "interest": 3.5, "amortization": 0.0},
-      {"date": "2027-05-15", "interest": 3.5, "amortization": 0.0},
-      {"date": "2027-11-15", "interest": 3.5, "amortization": 0.0},
-      {"date": "2028-05-15", "interest": 3.5, "amortization": 0.0},
-      {"date": "2028-11-15", "interest": 3.5, "amortization": 100.0}
+      {
+        "date": "2025-05-15",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-11-15",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-05-15",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-15",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-15",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-15",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-15",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-15",
+        "interest": 3.5,
+        "amortization": 100.0
+      }
     ]
   },
   {
@@ -557,12 +1597,4541 @@
     "min_denomination": 1,
     "is_active": true,
     "cashflows": [
-      {"date": "2025-07-27", "interest": 3.0, "amortization": 0.0},
-      {"date": "2026-01-27", "interest": 3.0, "amortization": 0.0},
-      {"date": "2026-07-27", "interest": 3.0, "amortization": 0.0},
-      {"date": "2027-01-27", "interest": 3.0, "amortization": 0.0},
-      {"date": "2027-07-27", "interest": 3.0, "amortization": 0.0},
-      {"date": "2028-01-27", "interest": 3.0, "amortization": 100.0}
+      {
+        "date": "2025-07-27",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-27",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-27",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-27",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-27",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-27",
+        "interest": 3.0,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "YM43D",
+    "ticker_o": "YM43O",
+    "issuer": "YPF S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2026-04-14",
+    "maturity_date": "2030-04-14",
+    "coupon_rate": 5.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-10-14",
+        "interest": 2.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-14",
+        "interest": 2.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-14",
+        "interest": 2.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-14",
+        "interest": 2.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-14",
+        "interest": 2.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-14",
+        "interest": 2.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-14",
+        "interest": 2.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-04-14",
+        "interest": 2.75,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "VSCVD",
+    "ticker_o": "VSCVO",
+    "issuer": "Vista Energy Argentina",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2025-06-10",
+    "maturity_date": "2033-06-10",
+    "coupon_rate": 8.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-12-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-06-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-12-10",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-06-10",
+        "interest": 4.25,
+        "amortization": 33.0
+      },
+      {
+        "date": "2031-12-10",
+        "interest": 2.8475,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-06-10",
+        "interest": 2.8475,
+        "amortization": 33.0
+      },
+      {
+        "date": "2032-12-10",
+        "interest": 1.445,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-06-10",
+        "interest": 1.445,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "VMC1D",
+    "ticker_o": "VMC1O",
+    "issuer": "Vaca Muerta Oil Sur S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2026-09-22",
+    "maturity_date": "2030-09-22",
+    "coupon_rate": 6.25,
+    "coupon_frequency": "QUARTERLY",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-12-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-03-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-06-22",
+        "interest": 1.5625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-09-22",
+        "interest": 1.5625,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TSC4D",
+    "ticker_o": "TSC4O",
+    "issuer": "Transportadora de Gas del Sur S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2025-11-20",
+    "maturity_date": "2035-11-20",
+    "coupon_rate": 7.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-11-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-05-20",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-11-20",
+        "interest": 3.875,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "MGCVD",
+    "ticker_o": "MGCVO",
+    "issuer": "Pampa Energía S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2026-11-02",
+    "maturity_date": "2030-11-02",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-05-02",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-02",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-02",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-02",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-02",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-02",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-02",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-02",
+        "interest": 3.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "MGCTD",
+    "ticker_o": "MGCTO",
+    "issuer": "Pampa Energía S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2026-04-03",
+    "maturity_date": "2029-04-03",
+    "coupon_rate": 5.49,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-10-03",
+        "interest": 2.745,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-03",
+        "interest": 2.745,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-03",
+        "interest": 2.745,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-03",
+        "interest": 2.745,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-03",
+        "interest": 2.745,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-03",
+        "interest": 2.745,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "MGCOD",
+    "ticker_o": "MGCOO",
+    "issuer": "Pampa Energía S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2024-12-16",
+    "maturity_date": "2034-12-16",
+    "coupon_rate": 7.875,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-12-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-06-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-12-16",
+        "interest": 3.9375,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "MGCRD",
+    "ticker_o": "MGCRO",
+    "issuer": "Pampa Energía S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2025-11-14",
+    "maturity_date": "2037-11-14",
+    "coupon_rate": 7.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2036-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2036-11-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2037-05-14",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2037-11-14",
+        "interest": 3.875,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PLC4D",
+    "ticker_o": "PLC4O",
+    "issuer": "Pluspetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2025-05-30",
+    "maturity_date": "2032-05-30",
+    "coupon_rate": 8.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-11-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-05-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-05-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-11-30",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-05-30",
+        "interest": 4.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PLC7D",
+    "ticker_o": "PLC7O",
+    "issuer": "Pluspetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2026-06-30",
+    "maturity_date": "2037-09-30",
+    "coupon_rate": 7.55,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-09-30",
+        "interest": 1.903,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-09-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-03-30",
+        "interest": 3.775,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-09-30",
+        "interest": 3.775,
+        "amortization": 33.0
+      },
+      {
+        "date": "2036-03-30",
+        "interest": 2.5292,
+        "amortization": 0.0
+      },
+      {
+        "date": "2036-09-30",
+        "interest": 2.5292,
+        "amortization": 33.0
+      },
+      {
+        "date": "2037-03-30",
+        "interest": 1.2835,
+        "amortization": 0.0
+      },
+      {
+        "date": "2037-09-30",
+        "interest": 1.2835,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PLC5D",
+    "ticker_o": "PLC5O",
+    "issuer": "Pluspetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2025-11-18",
+    "maturity_date": "2031-05-18",
+    "coupon_rate": 8.125,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-05-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-18",
+        "interest": 4.0625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-05-18",
+        "interest": 4.0625,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PLC6D",
+    "ticker_o": "PLC6O",
+    "issuer": "Pluspetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2026-02-27",
+    "maturity_date": "2029-02-27",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-08-27",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-27",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-27",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-02-27",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-08-27",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-02-27",
+        "interest": 3.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PLC2D",
+    "ticker_o": "PLC2O",
+    "issuer": "Pluspetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2025-01-27",
+    "maturity_date": "2030-01-27",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-07-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-27",
+        "interest": 3.75,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "YMCJD",
+    "ticker_o": "YMCJO",
+    "issuer": "YPF S.A.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2021-02-12",
+    "maturity_date": "2033-09-30",
+    "coupon_rate": 7.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-03-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-09-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-03-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-09-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-03-30",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-09-30",
+        "interest": 3.5,
+        "amortization": 25.0
+      },
+      {
+        "date": "2031-03-30",
+        "interest": 2.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-09-30",
+        "interest": 2.625,
+        "amortization": 25.0
+      },
+      {
+        "date": "2032-03-30",
+        "interest": 1.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-09-30",
+        "interest": 1.75,
+        "amortization": 25.0
+      },
+      {
+        "date": "2033-03-30",
+        "interest": 0.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-09-30",
+        "interest": 0.875,
+        "amortization": 25.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "YM41D",
+    "ticker_o": "YM41O",
+    "issuer": "YPF S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2025-10-08",
+    "maturity_date": "2027-01-08",
+    "coupon_rate": 6.0,
+    "coupon_frequency": "QUARTERLY",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-01-08",
+        "interest": 1.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-08",
+        "interest": 1.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-08",
+        "interest": 1.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-08",
+        "interest": 1.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-08",
+        "interest": 1.5,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "YM38D",
+    "ticker_o": "YM38O",
+    "issuer": "YPF S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2025-07-22",
+    "maturity_date": "2027-07-22",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "QUARTERLY",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-10-22",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-22",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-22",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-22",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-22",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-22",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-22",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-22",
+        "interest": 1.875,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "YMCYD",
+    "ticker_o": "YMCYO",
+    "issuer": "YPF S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2024-10-10",
+    "maturity_date": "2028-10-10",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "QUARTERLY",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-01-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-04-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-07-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-10",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-10",
+        "interest": 1.625,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PN43D",
+    "ticker_o": "PN43O",
+    "issuer": "Pan American Energy S.L.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2026-01-15",
+    "maturity_date": "2037-01-15",
+    "coupon_rate": 7.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-01-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-07-15",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-01-15",
+        "interest": 3.875,
+        "amortization": 33.0
+      },
+      {
+        "date": "2035-07-15",
+        "interest": 2.5962,
+        "amortization": 0.0
+      },
+      {
+        "date": "2036-01-15",
+        "interest": 2.5962,
+        "amortization": 33.0
+      },
+      {
+        "date": "2036-07-15",
+        "interest": 1.3175,
+        "amortization": 0.0
+      },
+      {
+        "date": "2037-01-15",
+        "interest": 1.3175,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PN35D",
+    "ticker_o": "PN35O",
+    "issuer": "Pan American Energy S.L.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2024-09-27",
+    "maturity_date": "2029-09-27",
+    "coupon_rate": 7.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-03-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-09-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-03-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-09-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-27",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-27",
+        "interest": 3.5,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PN41D",
+    "ticker_o": "PN41O",
+    "issuer": "Pan American Energy S.L.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2025-08-27",
+    "maturity_date": "2029-08-27",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-02-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-08-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-02-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-08-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-02-27",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-08-27",
+        "interest": 3.75,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PN38D",
+    "ticker_o": "PN38O",
+    "issuer": "Pan American Energy S.L.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2025-02-11",
+    "maturity_date": "2027-08-11",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-08-11",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-02-11",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-08-11",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-11",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-11",
+        "interest": 3.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TLCWD",
+    "ticker_o": "TLCWO",
+    "issuer": "Telecom Argentina S.A.",
+    "sector": "Telecommunications",
+    "law": "ARG",
+    "issue_date": "2026-05-29",
+    "maturity_date": "2030-05-29",
+    "coupon_rate": 6.25,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-11-29",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-29",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-29",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-29",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-29",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-29",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-29",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-29",
+        "interest": 3.125,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TLCMD",
+    "ticker_o": "TLCMO",
+    "issuer": "Telecom Argentina S.A.",
+    "sector": "Telecommunications",
+    "law": "NY",
+    "issue_date": "2024-07-18",
+    "maturity_date": "2031-07-18",
+    "coupon_rate": 9.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-01-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-07-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-18",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-18",
+        "interest": 4.75,
+        "amortization": 33.0
+      },
+      {
+        "date": "2030-01-18",
+        "interest": 3.1825,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-18",
+        "interest": 3.1825,
+        "amortization": 33.0
+      },
+      {
+        "date": "2031-01-18",
+        "interest": 1.615,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-07-18",
+        "interest": 1.615,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TLCUD",
+    "ticker_o": "TLCUO",
+    "issuer": "Telecom Argentina S.A.",
+    "sector": "Telecommunications",
+    "law": "ARG",
+    "issue_date": "2026-03-05",
+    "maturity_date": "2029-03-05",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-09-05",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-05",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-05",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-05",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-05",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-05",
+        "interest": 3.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TLCOD",
+    "ticker_o": "TLCOO",
+    "issuer": "Telecom Argentina S.A.",
+    "sector": "Telecommunications",
+    "law": "ARG",
+    "issue_date": "2024-11-28",
+    "maturity_date": "2028-11-28",
+    "coupon_rate": 7.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-05-28",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-11-28",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-05-28",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-28",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-28",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-28",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-28",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-28",
+        "interest": 3.5,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TTCAD",
+    "ticker_o": "TTCAO",
+    "issuer": "Tecpetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2025-01-22",
+    "maturity_date": "2033-01-22",
+    "coupon_rate": 7.625,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-07-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-22",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-01-22",
+        "interest": 3.8125,
+        "amortization": 33.0
+      },
+      {
+        "date": "2031-07-22",
+        "interest": 2.5544,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-01-22",
+        "interest": 2.5544,
+        "amortization": 33.0
+      },
+      {
+        "date": "2032-07-22",
+        "interest": 1.2962,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-01-22",
+        "interest": 1.2962,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TTCDD",
+    "ticker_o": "TTCDO",
+    "issuer": "Tecpetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2025-11-04",
+    "maturity_date": "2030-11-04",
+    "coupon_rate": 7.625,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-05-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-04",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-04",
+        "interest": 3.8125,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TTC9D",
+    "ticker_o": "TTC9O",
+    "issuer": "Tecpetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2024-10-24",
+    "maturity_date": "2029-10-24",
+    "coupon_rate": 6.8,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-04-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-24",
+        "interest": 3.4,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-24",
+        "interest": 3.4,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "TTCBD",
+    "ticker_o": "TTCBO",
+    "issuer": "Tecpetrol S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2025-10-16",
+    "maturity_date": "2027-10-16",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-04-16",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-16",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-16",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-16",
+        "interest": 3.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "NPCDD",
+    "ticker_o": "NPCDO",
+    "issuer": "Central Puerto S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2026-04-30",
+    "maturity_date": "2030-04-30",
+    "coupon_rate": 6.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-10-30",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-30",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-30",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-30",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-30",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-30",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-30",
+        "interest": 3.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-04-30",
+        "interest": 3.0,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "OLC7D",
+    "ticker_o": "OLC7O",
+    "issuer": "Oleoductos del Valle S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2026-02-23",
+    "maturity_date": "2030-02-23",
+    "coupon_rate": 6.9,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-08-23",
+        "interest": 3.45,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-23",
+        "interest": 3.45,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-23",
+        "interest": 3.45,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-02-23",
+        "interest": 3.45,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-08-23",
+        "interest": 3.45,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-02-23",
+        "interest": 3.45,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-08-23",
+        "interest": 3.45,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-02-23",
+        "interest": 3.45,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "LOC6D",
+    "ticker_o": "LOC6O",
+    "issuer": "Loma Negra C.I.A.S.A.",
+    "sector": "Materials",
+    "law": "ARG",
+    "issue_date": "2026-01-23",
+    "maturity_date": "2029-01-23",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-07-23",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-23",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-23",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-23",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-23",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-23",
+        "interest": 3.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "LOC7D",
+    "ticker_o": "LOC7O",
+    "issuer": "Loma Negra C.I.A.S.A.",
+    "sector": "Materials",
+    "law": "ARG",
+    "issue_date": "2026-10-22",
+    "maturity_date": "2029-10-22",
+    "coupon_rate": 6.25,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-04-22",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-22",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-22",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-22",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-22",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-22",
+        "interest": 3.125,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "CS53D",
+    "ticker_o": "CS53O",
+    "issuer": "Cresud S.A.C.I.F. y A.",
+    "sector": "Agribusiness",
+    "law": "ARG",
+    "issue_date": "2026-04-30",
+    "maturity_date": "2030-04-30",
+    "coupon_rate": 6.25,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-10-30",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-30",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-30",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-30",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-30",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-30",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-30",
+        "interest": 3.125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-04-30",
+        "interest": 3.125,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "IRCOD",
+    "ticker_o": "IRCOO",
+    "issuer": "IRSA Inversiones y Representaciones",
+    "sector": "Real Estate",
+    "law": "ARG",
+    "issue_date": "2024-10-23",
+    "maturity_date": "2029-10-23",
+    "coupon_rate": 7.25,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-04-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-23",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-23",
+        "interest": 3.625,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "CP41D",
+    "ticker_o": "CP41O",
+    "issuer": "Compañía General de Combustibles S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2026-09-07",
+    "maturity_date": "2029-09-07",
+    "coupon_rate": 8.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-03-07",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-07",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-07",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-09-07",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-03-07",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-09-07",
+        "interest": 4.0,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "CP38D",
+    "ticker_o": "CP38O",
+    "issuer": "Compañía General de Combustibles S.A.",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2025-11-28",
+    "maturity_date": "2030-11-28",
+    "coupon_rate": 11.875,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-05-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-28",
+        "interest": 5.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-28",
+        "interest": 5.9375,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "CP36D",
+    "ticker_o": "CP36O",
+    "issuer": "Compañía General de Combustibles S.A.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2024-10-10",
+    "maturity_date": "2027-10-10",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-04-10",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-10",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-10",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-10",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-10",
+        "interest": 3.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-10",
+        "interest": 3.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "VSCTD",
+    "ticker_o": "VSCTO",
+    "issuer": "Vista Energy Argentina",
+    "sector": "Oil & Gas",
+    "law": "NY",
+    "issue_date": "2024-12-10",
+    "maturity_date": "2035-12-10",
+    "coupon_rate": 7.625,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-12-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-06-10",
+        "interest": 3.8125,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-12-10",
+        "interest": 3.8125,
+        "amortization": 33.0
+      },
+      {
+        "date": "2034-06-10",
+        "interest": 2.5544,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-12-10",
+        "interest": 2.5544,
+        "amortization": 33.0
+      },
+      {
+        "date": "2035-06-10",
+        "interest": 1.2962,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-12-10",
+        "interest": 1.2962,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "DNCAD",
+    "ticker_o": "DNCAO",
+    "issuer": "Edenor S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2025-04-28",
+    "maturity_date": "2033-04-28",
+    "coupon_rate": 9.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-10-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-04-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-10-28",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-04-28",
+        "interest": 4.75,
+        "amortization": 33.33
+      },
+      {
+        "date": "2031-10-28",
+        "interest": 3.1668,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-04-28",
+        "interest": 3.1668,
+        "amortization": 33.33
+      },
+      {
+        "date": "2032-10-28",
+        "interest": 1.5837,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-04-28",
+        "interest": 1.5837,
+        "amortization": 33.34
+      }
+    ]
+  },
+  {
+    "ticker_d": "DNCBD",
+    "ticker_o": "DNCBO",
+    "issuer": "Edenor S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2026-07-03",
+    "maturity_date": "2029-07-03",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-01-03",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-03",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-03",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-03",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-03",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-03",
+        "interest": 3.75,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "DNC5D",
+    "ticker_o": "DNC5O",
+    "issuer": "Edenor S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2024-08-05",
+    "maturity_date": "2028-08-05",
+    "coupon_rate": 9.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-02-05",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-08-05",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-02-05",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-08-05",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-05",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-05",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-02-05",
+        "interest": 4.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-08-05",
+        "interest": 4.75,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "DNC7D",
+    "ticker_o": "DNC7O",
+    "issuer": "Edenor S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2024-10-24",
+    "maturity_date": "2030-10-24",
+    "coupon_rate": 9.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-04-24",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-24",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-24",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-24",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-24",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-24",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-24",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-24",
+        "interest": 4.875,
+        "amortization": 33.33
+      },
+      {
+        "date": "2029-04-24",
+        "interest": 3.2502,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-24",
+        "interest": 3.2502,
+        "amortization": 33.33
+      },
+      {
+        "date": "2030-04-24",
+        "interest": 1.6253,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-10-24",
+        "interest": 1.6253,
+        "amortization": 33.34
+      }
+    ]
+  },
+  {
+    "ticker_d": "MR46D",
+    "ticker_o": "MR46O",
+    "issuer": "Generación Mediterránea / CT Roca",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2026-06-30",
+    "maturity_date": "2034-12-31",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-12-31",
+        "interest": 3.75,
+        "amortization": 3.0
+      },
+      {
+        "date": "2027-06-30",
+        "interest": 3.6375,
+        "amortization": 3.0
+      },
+      {
+        "date": "2027-12-31",
+        "interest": 3.525,
+        "amortization": 5.0
+      },
+      {
+        "date": "2028-06-30",
+        "interest": 3.3375,
+        "amortization": 6.0
+      },
+      {
+        "date": "2028-12-31",
+        "interest": 3.1125,
+        "amortization": 6.0
+      },
+      {
+        "date": "2029-06-30",
+        "interest": 2.8875,
+        "amortization": 6.0
+      },
+      {
+        "date": "2029-12-31",
+        "interest": 2.6625,
+        "amortization": 6.0
+      },
+      {
+        "date": "2030-06-30",
+        "interest": 2.4375,
+        "amortization": 6.0
+      },
+      {
+        "date": "2030-12-31",
+        "interest": 2.2125,
+        "amortization": 6.0
+      },
+      {
+        "date": "2031-06-30",
+        "interest": 1.9875,
+        "amortization": 6.0
+      },
+      {
+        "date": "2031-12-31",
+        "interest": 1.7625,
+        "amortization": 6.0
+      },
+      {
+        "date": "2032-06-30",
+        "interest": 1.5375,
+        "amortization": 6.0
+      },
+      {
+        "date": "2032-12-31",
+        "interest": 1.3125,
+        "amortization": 6.0
+      },
+      {
+        "date": "2033-06-30",
+        "interest": 1.0875,
+        "amortization": 7.0
+      },
+      {
+        "date": "2033-12-31",
+        "interest": 0.825,
+        "amortization": 7.0
+      },
+      {
+        "date": "2034-06-30",
+        "interest": 0.5625,
+        "amortization": 7.5
+      },
+      {
+        "date": "2034-12-31",
+        "interest": 0.2812,
+        "amortization": 7.5
+      }
+    ]
+  },
+  {
+    "ticker_d": "LQC1D",
+    "ticker_o": "LQC1O",
+    "issuer": "PCR / Luz de Tres Picos",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2026-07-28",
+    "maturity_date": "2034-07-28",
+    "coupon_rate": 8.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-01-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-07-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-01-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-07-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-01-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-07-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-01-28",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-07-28",
+        "interest": 4.25,
+        "amortization": 33.0
+      },
+      {
+        "date": "2033-01-28",
+        "interest": 2.8475,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-07-28",
+        "interest": 2.8475,
+        "amortization": 33.0
+      },
+      {
+        "date": "2034-01-28",
+        "interest": 1.445,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-07-28",
+        "interest": 1.445,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "OZC8D",
+    "ticker_o": "OZC8O",
+    "issuer": "EDEMSA",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2025-06-11",
+    "maturity_date": "2033-06-11",
+    "coupon_rate": 9.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-12-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-06-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-12-11",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-06-11",
+        "interest": 4.875,
+        "amortization": 33.33
+      },
+      {
+        "date": "2031-12-11",
+        "interest": 3.2502,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-06-11",
+        "interest": 3.2502,
+        "amortization": 33.33
+      },
+      {
+        "date": "2032-12-11",
+        "interest": 1.6253,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-06-11",
+        "interest": 1.6253,
+        "amortization": 33.34
+      }
+    ]
+  },
+  {
+    "ticker_d": "MCC3D",
+    "ticker_o": "MCC3O",
+    "issuer": "Pecom Servicios Energía S.A.U.",
+    "sector": "Oil & Gas",
+    "law": "ARG",
+    "issue_date": "2026-05-11",
+    "maturity_date": "2030-05-11",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-11-11",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-11",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-11",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-11",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-11",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-11",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-11",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-11",
+        "interest": 3.75,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "HJCHD",
+    "ticker_o": "HJCHO",
+    "issuer": "John Deere Credit Cía. Financiera",
+    "sector": "Financials",
+    "law": "ARG",
+    "issue_date": "2025-01-17",
+    "maturity_date": "2028-01-17",
+    "coupon_rate": 7.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-07-17",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-01-17",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-17",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-17",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-17",
+        "interest": 3.5,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-17",
+        "interest": 3.5,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "HJCJD",
+    "ticker_o": "HJCJO",
+    "issuer": "John Deere Credit Cía. Financiera",
+    "sector": "Financials",
+    "law": "ARG",
+    "issue_date": "2025-07-25",
+    "maturity_date": "2027-07-25",
+    "coupon_rate": 8.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-01-25",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-25",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-25",
+        "interest": 4.25,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-25",
+        "interest": 4.25,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "HJCKD",
+    "ticker_o": "HJCKO",
+    "issuer": "John Deere Credit Cía. Financiera",
+    "sector": "Financials",
+    "law": "ARG",
+    "issue_date": "2026-01-16",
+    "maturity_date": "2029-01-16",
+    "coupon_rate": 7.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-07-16",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-16",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-16",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-01-16",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-07-16",
+        "interest": 3.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-01-16",
+        "interest": 3.875,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "RUCDD",
+    "ticker_o": "RUCDO",
+    "issuer": "MSU Energy S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2024-12-05",
+    "maturity_date": "2030-12-05",
+    "coupon_rate": 9.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-06-05",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-12-05",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-05",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-05",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-05",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-05",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-05",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-05",
+        "interest": 4.875,
+        "amortization": 17.5
+      },
+      {
+        "date": "2029-06-05",
+        "interest": 4.0219,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-05",
+        "interest": 4.0219,
+        "amortization": 17.5
+      },
+      {
+        "date": "2030-06-05",
+        "interest": 3.1688,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-12-05",
+        "interest": 3.1688,
+        "amortization": 65.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "RUCED",
+    "ticker_o": "RUCEO",
+    "issuer": "MSU Energy S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2025-10-30",
+    "maturity_date": "2027-10-30",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "QUARTERLY",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-01-30",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-30",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-30",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-30",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-30",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-30",
+        "interest": 1.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-30",
+        "interest": 1.875,
+        "amortization": 50.0
+      },
+      {
+        "date": "2027-10-30",
+        "interest": 0.9375,
+        "amortization": 50.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PFC2D",
+    "ticker_o": "PFC2O",
+    "issuer": "Profertil S.A.",
+    "sector": "Materials",
+    "law": "ARG",
+    "issue_date": "2025-07-14",
+    "maturity_date": "2027-07-14",
+    "coupon_rate": 7.25,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-01-14",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-07-14",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-01-14",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-07-14",
+        "interest": 3.625,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PFC3D",
+    "ticker_o": "PFC3O",
+    "issuer": "Profertil S.A.",
+    "sector": "Materials",
+    "law": "ARG",
+    "issue_date": "2026-11-08",
+    "maturity_date": "2029-11-08",
+    "coupon_rate": 5.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-05-08",
+        "interest": 2.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-08",
+        "interest": 2.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-08",
+        "interest": 2.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-08",
+        "interest": 2.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-08",
+        "interest": 2.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-08",
+        "interest": 2.875,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "BACGD",
+    "ticker_o": "BACGO",
+    "issuer": "Banco Macro S.A.",
+    "sector": "Financials",
+    "law": "NY",
+    "issue_date": "2025-06-23",
+    "maturity_date": "2029-06-23",
+    "coupon_rate": 8.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-12-23",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-06-23",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-23",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-23",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-23",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-23",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-23",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-23",
+        "interest": 4.0,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "AERDD",
+    "ticker_o": "AERDO",
+    "issuer": "Aeropuertos Argentina 2000 S.A.",
+    "sector": "Infrastructure",
+    "law": "NY",
+    "issue_date": "2026-11-05",
+    "maturity_date": "2036-11-05",
+    "coupon_rate": 8.0,
+    "coupon_frequency": "QUARTERLY",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-02-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-11-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-02-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-05-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-08-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-11-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-02-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-05-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-08-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-11-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-02-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-05-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-08-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-11-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-02-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-05-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-08-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-11-05",
+        "interest": 2.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-02-05",
+        "interest": 2.0,
+        "amortization": 5.0
+      },
+      {
+        "date": "2032-05-05",
+        "interest": 1.9,
+        "amortization": 5.0
+      },
+      {
+        "date": "2032-08-05",
+        "interest": 1.8,
+        "amortization": 5.0
+      },
+      {
+        "date": "2032-11-05",
+        "interest": 1.7,
+        "amortization": 5.0
+      },
+      {
+        "date": "2033-02-05",
+        "interest": 1.6,
+        "amortization": 5.0
+      },
+      {
+        "date": "2033-05-05",
+        "interest": 1.5,
+        "amortization": 5.0
+      },
+      {
+        "date": "2033-08-05",
+        "interest": 1.4,
+        "amortization": 5.0
+      },
+      {
+        "date": "2033-11-05",
+        "interest": 1.3,
+        "amortization": 5.0
+      },
+      {
+        "date": "2034-02-05",
+        "interest": 1.2,
+        "amortization": 5.0
+      },
+      {
+        "date": "2034-05-05",
+        "interest": 1.1,
+        "amortization": 5.0
+      },
+      {
+        "date": "2034-08-05",
+        "interest": 1.0,
+        "amortization": 5.0
+      },
+      {
+        "date": "2034-11-05",
+        "interest": 0.9,
+        "amortization": 5.0
+      },
+      {
+        "date": "2035-02-05",
+        "interest": 0.8,
+        "amortization": 5.0
+      },
+      {
+        "date": "2035-05-05",
+        "interest": 0.7,
+        "amortization": 5.0
+      },
+      {
+        "date": "2035-08-05",
+        "interest": 0.6,
+        "amortization": 5.0
+      },
+      {
+        "date": "2035-11-05",
+        "interest": 0.5,
+        "amortization": 5.0
+      },
+      {
+        "date": "2036-02-05",
+        "interest": 0.4,
+        "amortization": 5.0
+      },
+      {
+        "date": "2036-05-05",
+        "interest": 0.3,
+        "amortization": 5.0
+      },
+      {
+        "date": "2036-08-05",
+        "interest": 0.2,
+        "amortization": 5.0
+      },
+      {
+        "date": "2036-11-05",
+        "interest": 0.1,
+        "amortization": 5.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "YFCJD",
+    "ticker_o": "YFCJO",
+    "issuer": "YPF Energía Eléctrica S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2024-10-16",
+    "maturity_date": "2032-10-16",
+    "coupon_rate": 7.875,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-04-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2025-10-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-04-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-04-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-10-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-04-16",
+        "interest": 3.9375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-10-16",
+        "interest": 3.9375,
+        "amortization": 33.0
+      },
+      {
+        "date": "2031-04-16",
+        "interest": 2.6381,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-10-16",
+        "interest": 2.6381,
+        "amortization": 33.0
+      },
+      {
+        "date": "2032-04-16",
+        "interest": 1.3388,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-10-16",
+        "interest": 1.3388,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PQCRD",
+    "ticker_o": "PQCRO",
+    "issuer": "Petroquímica Comodoro Rivadavia S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2025-10-22",
+    "maturity_date": "2028-10-22",
+    "coupon_rate": 6.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-04-22",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-10-22",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-04-22",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-10-22",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-04-22",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-10-22",
+        "interest": 3.375,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "PQCSD",
+    "ticker_o": "PQCSO",
+    "issuer": "Petroquímica Comodoro Rivadavia S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2026-02-17",
+    "maturity_date": "2031-02-17",
+    "coupon_rate": 8.0,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-08-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-02-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-08-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-02-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-08-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-02-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-08-17",
+        "interest": 4.0,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-02-17",
+        "interest": 4.0,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "ETC1D",
+    "ticker_o": "ETC1O",
+    "issuer": "Transener S.A.",
+    "sector": "Energy & Utilities",
+    "law": "ARG",
+    "issue_date": "2026-12-09",
+    "maturity_date": "2029-12-09",
+    "coupon_rate": 7.25,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2027-06-09",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-09",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-09",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-09",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-09",
+        "interest": 3.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-09",
+        "interest": 3.625,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "RCCRD",
+    "ticker_o": "RCCRO",
+    "issuer": "Arcor S.A.I.C.",
+    "sector": "Consumer",
+    "law": "ARG",
+    "issue_date": "2025-05-09",
+    "maturity_date": "2027-05-09",
+    "coupon_rate": 6.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2025-11-09",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-05-09",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-11-09",
+        "interest": 3.375,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-05-09",
+        "interest": 3.375,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "EAC4D",
+    "ticker_o": "EAC4O",
+    "issuer": "MSU Green Energy S.A.",
+    "sector": "Energy & Utilities",
+    "law": "NY",
+    "issue_date": "2026-06-16",
+    "maturity_date": "2036-06-16",
+    "coupon_rate": 9.75,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-06-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-06-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2030-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-06-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2031-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-06-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2032-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-06-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2033-12-16",
+        "interest": 4.875,
+        "amortization": 0.0
+      },
+      {
+        "date": "2034-06-16",
+        "interest": 4.875,
+        "amortization": 33.0
+      },
+      {
+        "date": "2034-12-16",
+        "interest": 3.2663,
+        "amortization": 0.0
+      },
+      {
+        "date": "2035-06-16",
+        "interest": 3.2663,
+        "amortization": 33.0
+      },
+      {
+        "date": "2035-12-16",
+        "interest": 1.6575,
+        "amortization": 0.0
+      },
+      {
+        "date": "2036-06-16",
+        "interest": 1.6575,
+        "amortization": 34.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "MTC2D",
+    "ticker_o": "MTC2O",
+    "issuer": "Mastellone Hermanos S.A.",
+    "sector": "Consumer",
+    "law": "ARG",
+    "issue_date": "2026-06-22",
+    "maturity_date": "2028-06-22",
+    "coupon_rate": 6.5,
+    "coupon_frequency": "QUARTERLY",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-09-22",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2026-12-22",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-03-22",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-06-22",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-09-22",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-12-22",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-03-22",
+        "interest": 1.625,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-06-22",
+        "interest": 1.625,
+        "amortization": 100.0
+      }
+    ]
+  },
+  {
+    "ticker_d": "CICBD",
+    "ticker_o": "CICBO",
+    "issuer": "CNH Industrial Capital Argentina S.A.",
+    "sector": "Financials",
+    "law": "ARG",
+    "issue_date": "2026-02-09",
+    "maturity_date": "2029-02-09",
+    "coupon_rate": 7.5,
+    "coupon_frequency": "SEMIANNUAL",
+    "min_denomination": 1,
+    "is_active": true,
+    "cashflows": [
+      {
+        "date": "2026-08-09",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-02-09",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2027-08-09",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-02-09",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2028-08-09",
+        "interest": 3.75,
+        "amortization": 0.0
+      },
+      {
+        "date": "2029-02-09",
+        "interest": 3.75,
+        "amortization": 100.0
+      }
     ]
   }
 ]
